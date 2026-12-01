@@ -32,7 +32,7 @@ export const SELL = { fuel: 70, water: 20 };
 export const BUY = { water: 35, o2: 120, food: 90, parts: 250, medicine: 500 };
 export const SELL_WATER_ABOVE = 3000;
 export const ORDER = {           // [target stock, max per tender]
-  o2: [300, 300], water: [1600, 1500], parts: [140, 60], food: [1300, 500], medicine: [90, 40],
+  o2: [300, 300], water: [1600, 1500], parts: [200, 150], food: [1300, 500], medicine: [90, 40],
 };
 export const ORDER_PRIORITY = ['o2', 'water', 'parts', 'food', 'medicine'];
 export const CREDIT_BUFFER = 2000;
@@ -65,6 +65,11 @@ export const INCIDENT_CHANCE = 1 / 110;
 // Cumulative roll thresholds out of 100.
 export const INCIDENTS = { breakdown: 30, thinSeam: 52, fever: 70, strike: 82, richPocket: 92, delay: 100 };
 
+// Crew planning: assumed minutes worked per person per day, and needs per head.
+export const PLAN_MINUTES = 340;
+export const PLAN_FOOD_PER_HEAD = 3;
+export const PLAN_DRINK_PER_HEAD = 3;
+
 // Health lost per minute with no air (about 20 hours to death).
 export const O2_HARM = 0.85;
 
@@ -73,6 +78,13 @@ export const LOW_MORALE = 320;
 export const LOW_DAYS_TO_LEAVE = 4;
 export const LEAVE_CHANCE = 0.5;
 export const ARRIVE_MIN_MORALE = 450;
+// In a crisis (under a day and a half of air, or no food), frightened people take any berth out.
+export const CRISIS_LEAVE_MORALE = 450;
+export const CRISIS_LEAVE_CHANCE = 0.6;
+export const RELIEF_GAP_DAYS = 4;
+// When the ice is gone the Collective evacuates: tenders every two days, 30 berths each.
+export const EVAC_RELIEF_DAYS = 2;
+export const EVAC_BERTHS = 30;
 
 // Scenario presets used for distillation and validation.
 export const SCENARIOS = {
@@ -84,4 +96,7 @@ export const SCENARIOS = {
   skeleton: { pop: 50, jobs: { hydro: 9, ice: 6, life: 5, galley: 3, med: 2, dock: 3, eng: 5, store: 2, admin: 2 } },
   neglect:  { jobs: { ...JOBS, eng: 2 } },
   harsh:    { credits: 10_000, fuelPrice: 45, incidentRate: 3, shipGap: 1.6 },
+  drought:  { iceYield: 0.7 },
+  depleting:{ belt: 45_000 },
+  squeezed: { pop: 95, credits: 15_000, fuelPrice: 50, iceYield: 0.85 },
 };

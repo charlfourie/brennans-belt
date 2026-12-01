@@ -202,7 +202,7 @@ function draw(now) {
   ctx.fillStyle = night ? '#9fb3e6' : '#d6e4e6'; ctx.font = `500 ${Math.round(Rin * 0.3)}px ${getComputedStyle(document.body).getPropertyValue('--mono')}`;
   ctx.fillText(hhmm(sim.tick), cx, cy + Rin * 0.04);
   ctx.fillStyle = '#7f939a'; ctx.font = `${Math.round(Rin * 0.12)}px ${getComputedStyle(document.body).getPropertyValue('--sans')}`;
-  ctx.fillText(paused ? 'paused' : night ? 'night shift' : 'day shift', cx, cy + Rin * 0.32);
+  ctx.fillText(!living().length ? 'gone dark' : paused ? 'paused' : night ? 'night shift' : 'day shift', cx, cy + Rin * 0.32);
 }
 
 // ---------- picking ----------

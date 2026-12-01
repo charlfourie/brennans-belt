@@ -6,7 +6,7 @@ import { FIRST, LAST, SHIPS } from './names.js';
 import { generateStation } from './station.js';
 import { scoreActions, hourOf, onShift } from './ai.js';
 import * as R from './rules.js';
-import { flow, trade, worry, rosterMoves } from './policy.js';
+import { flow, trade, worry, rosterMoves, inCrisis, evacuating } from './policy.js';
 
 export const DAY = R.DAY;
 const { WEARS, RATE, WAGE, MEAL, TAB } = R;
@@ -33,14 +33,14 @@ export function createSim(seed = 1, opts = {}) {
   const sim = {
     seed, rng, tick: 0, station,
     colonists: [], relations: new Map(),
-    stocks: { ...R.START.stocks }, caps: { ...R.START.caps },
+    stocks: { ...R.START.stocks, belt: opts.belt ?? R.START.stocks.belt }, caps: { ...R.START.caps },
     credits: opts.credits ?? R.START.credits,
     ledger: { in: {}, out: {}, untracked: 0, supply: 0 },
     events: [], history: [], departures: [],
     ship: null, nextShip: R.START.firstShip,
     counters: { deaths: 0, left: 0, arrived: 0, friendships: 0, rivalries: 0, shortHours: 0 },
     flags: {}, workMinutes: {}, mods: {},
-    opts: { shipGap: 1, incidentRate: 1, fuelPrice: R.SELL.fuel, ...opts },
+    opts: { shipGap: 1, incidentRate: 1, fuelPrice: R.SELL.fuel, iceYield: 1, ...opts },
     jobTargets: opts.jobs ?? R.JOBS,
     acc: newAcc(), recentDeaths: [],
   };
@@ -310,7 +310,7 @@ function produce(sim) {
   for (const [id, mins] of Object.entries(sim.workMinutes)) {
     const room = station.rooms[id];
     sim.acc.workMin[room.type] = (sim.acc.workMin[room.type] ?? 0) + mins;
-    const eff = mins * (Math.max(room.condition, R.COND_FLOOR) / 1000) * (room.type === 'ice' ? iceMod(sim) : 1);
+    const eff = mins * (Math.max(room.condition, R.COND_FLOOR) / 1000) * (room.type === 'ice' ? iceMod(sim) * sim.opts.iceYield : 1);
     const rate = RATE[room.type];
     if (rate) {
       if (room.type === 'ice' && stocks.belt <= 0) continue;
@@ -403,8 +403,10 @@ function ships(sim) {
 
   const ship = sim.ship;
   if (!ship) {
-    const dire = stocks.water < 200 || stocks.food < 80 || stocks.o2 < 80;
-    if (dire && sim.nextShip - sim.tick > DAY / 2 && sim.tick - (sim.flags.reliefAt ?? -1e9) > 8 * DAY) {
+    const pop = sim.colonists.reduce((a, c) => a + (c.alive && !c.gone), 0);
+    const evac = pop > 0 && (sim.flags.evac ||= evacuating(stocks, pop));
+    const dire = evac || stocks.water < 200 || stocks.food < 80 || stocks.o2 < 80;
+    if (dire && pop > 0 && sim.nextShip - sim.tick > DAY / 2 && sim.tick - (sim.flags.reliefAt ?? -1e9) > (evac ? R.EVAC_RELIEF_DAYS : R.RELIEF_GAP_DAYS) * DAY) {
       sim.flags.reliefAt = sim.tick;
       sim.nextShip = sim.tick + rng.range(8, 16) * 60;
       log(sim, `${sim.station.name} has called a relief run. A tender is diverting to us.`, 'warn');
@@ -436,20 +438,37 @@ function departShip(sim) {
   const before = sim.colonists.filter((c) => c.alive && !c.gone);
   const rec = { day: sim.tick / DAY, pop: before.length, morale: before.reduce((a, c) => a + c.morale, 0) / Math.max(1, before.length),
     low: before.filter((c) => c.lowDays >= R.LOW_DAYS_TO_LEAVE).length, left: 0 };
+  const crisis = inCrisis(sim.stocks, before.length);
+  const evac = (sim.flags.evac ||= evacuating(sim.stocks, before.length));
+  rec.crisis = crisis; rec.evac = evac;
+  if (evac && !sim.flags.evacAnnounced) { sim.flags.evacAnnounced = true; log(sim, `The ice is gone. The Halvard Collective has ordered ${sim.station.name} evacuated.`, 'death'); }
   for (const c of sim.colonists) {
-    if (!c.alive || c.gone || c.lowDays < R.LOW_DAYS_TO_LEAVE || !rng.chance(R.LEAVE_CHANCE)) continue;
+    if (!c.alive || c.gone) continue;
+    if (evac) {
+      if (rec.left >= R.EVAC_BERTHS) break;
+      c.gone = true; c.act = null; sim.counters.left++; sim.acc.left++; rec.left++;
+      flow(sim, 'out', 'savings leaving with emigrants', c.money);
+      continue;
+    }
+    const fed_up = c.lowDays >= R.LOW_DAYS_TO_LEAVE && rng.chance(R.LEAVE_CHANCE);
+    const fleeing = !fed_up && crisis && c.morale < R.CRISIS_LEAVE_MORALE && rng.chance(R.CRISIS_LEAVE_CHANCE);
+    if (!fed_up && !fleeing) continue;
     c.gone = true; c.act = null; sim.counters.left++; sim.acc.left++; rec.left++;
     // They take their savings with them.
     flow(sim, 'out', 'savings leaving with emigrants', c.money);
-    log(sim, `${c.name} gave up on ${sim.station.name} and left on the ${ship.name}.`, 'warn');
+    log(sim, fleeing ? `${c.name} took a berth out on the ${ship.name} while there still was one.` : `${c.name} gave up on ${sim.station.name} and left on the ${ship.name}.`, 'warn');
     for (const fid of c.friends) { const f = sim.colonists[fid]; if (f.alive && !f.gone) remember(sim, f, `said goodbye to ${c.name}`); }
   }
   sim.departures.push(rec);
+  if (evac) {
+    log(sim, `${rec.left} evacuated on the ${ship.name}.`, 'warn');
+    if (!sim.colonists.some((c) => c.alive && !c.gone)) log(sim, `${sim.station.name} has gone dark.`, 'death');
+  }
   // Newcomers, if there are bunks and people are doing alright.
   const living = sim.colonists.filter((c) => c.alive && !c.gone);
   const avgMorale = living.reduce((s, c) => s + c.morale, 0) / Math.max(1, living.length);
   const free = freeBunks(sim);
-  if (free.length && avgMorale > R.ARRIVE_MIN_MORALE) {
+  if (!evac && free.length && avgMorale > R.ARRIVE_MIN_MORALE) {
     const n = Math.min(free.length, rng.range(0, 3));
     for (let i = 0; i < n; i++) {
       const job = neediestJob(sim);

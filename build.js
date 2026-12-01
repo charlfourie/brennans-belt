@@ -3,7 +3,7 @@
 // Each module becomes a function scope; imports become lookups on the bundle.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const order = ['core/rules.js', 'core/rng.js', 'core/names.js', 'core/station.js', 'core/ai.js', 'core/policy.js', 'core/sim.js', 'core/coarse.js', 'observer/ui.js'];
+const order = ['core/rules.js', 'core/rng.js', 'core/names.js', 'core/station.js', 'core/ai.js', 'core/policy.js', 'core/sim.js', 'observer/ui.js'];
 const key = (p) => p.split('/').pop().replace(/\.js$/, '');
 
 let js = 'const __m = {};\n';

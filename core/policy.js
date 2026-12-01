@@ -48,12 +48,37 @@ export function worry(stocks, pop, recentDeaths) {
   return w;
 }
 
+// Is the station in a crisis frightening enough that people flee on any ship?
+export function inCrisis(stocks, pop) {
+  const c = cover(stocks, pop);
+  return c.o2 < 1.5 || stocks.food < 1 || c.water < 0.7;
+}
+
+// The ice is gone and water is running out: the Collective orders an evacuation.
+export function evacuating(stocks, pop) {
+  return stocks.belt <= 0 && cover(stocks, pop).water < 5;
+}
+
 // The administrator's daily roster: move people into whatever the station is
 // short of. Returns a list of [fromJob, toJob] moves (at most two a day).
 const DONORS = [['none', 0], ['admin', 1], ['store', 1], ['galley', 2], ['dock', 2], ['med', 2]];
 
+// Crews the station needs to feed, water and air its people, from the fixed rates
+// and a planning assumption of how many minutes a worker puts in a day.
+export function plannedCrew(pop, staff) {
+  const per = (rate) => R.PLAN_MINUTES * rate;
+  const hydro = Math.ceil((pop * R.PLAN_FOOD_PER_HEAD) / per(R.RATE.hydro.food));
+  const life = Math.ceil(pop / per(R.RATE.life.o2));
+  const water = pop * R.PLAN_DRINK_PER_HEAD + hydro * per(-R.RATE.hydro.water) + life * per(-R.RATE.life.water);
+  const ice = Math.ceil(water / per(R.RATE.ice.water));
+  return { hydro, life, ice };
+}
+
 export function rosterMoves(staff, stocks, pop, condByType, targets) {
   const s = { ...staff };
+  const plan = plannedCrew(pop, staff);
+  targets = { ...targets };
+  for (const [job, n] of Object.entries(plan)) targets[job] = Math.max(targets[job] ?? 0, n);
   const moves = [];
   for (let k = 0; k < 2; k++) {
     const c = cover(stocks, pop);
@@ -62,7 +87,7 @@ export function rosterMoves(staff, stocks, pop, condByType, targets) {
       ['life', c.o2 < 3 ? (3 - c.o2) * 3 : 0],
       ['hydro', c.food < 4 ? (4 - c.food) * 1.5 : 0],
       ['ice', c.water < 3 ? (3 - c.water) * 2 : 0],
-      ['eng', minCond < 600 ? (600 - minCond) / 100 : 0],
+      ['eng', minCond < 600 && stocks.parts > 5 ? (600 - minCond) / 100 : 0],
     ];
     for (const [job, target] of Object.entries(targets)) {
       const gap = target - (s[job] ?? 0);
