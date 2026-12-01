@@ -104,10 +104,11 @@
   <aside id="left" aria-label="Station readouts">
     <div><h1 id="title">Brennan's Belt</h1><div class="sub"><span id="kind">Ice station</span> · Halvard Reach · <span id="seed"></span></div></div>
     <div class="controls" role="group" aria-label="Station type" id="types"></div>
-    <div class="controls" role="group" aria-label="Time controls">
+    <div class="controls" role="group" aria-label="Time controls" id="time">
       <button id="play" aria-pressed="false">Pause</button>
       <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">4×</button>
       <button data-speed="3" aria-pressed="false">15×</button><button data-speed="4" aria-pressed="false">60×</button>
+      <button data-speed="5" aria-pressed="false">240×</button>
       <button class="wide" id="newseed">New station</button>
     </div>
     <div><div class="sec">Life support</div><div id="gauges"></div></div>
@@ -116,7 +117,7 @@
     <div><div class="sec">Supply line</div><div id="supply"></div></div>
     <div><div class="sec">Modules</div><div class="chips" id="chips"></div></div>
     <div><div class="sec">Crew activity</div><div class="chips" id="acts"></div></div>
-    <div class="dim" style="font-size:12px">Space pause · 1–4 speed · B books · Esc close · click the ring to inspect</div>
+    <div class="dim" style="font-size:12px">Space pause · 1–5 speed · B books · Esc close · click the ring to inspect</div>
   </aside>
   <main id="centre">
     <canvas id="ring" aria-label="The station ring seen from above, with crew moving between modules"></canvas>

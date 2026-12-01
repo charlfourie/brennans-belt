@@ -13,7 +13,7 @@ let seed = Number(params.get('seed')) || 1;
 let type = TYPE_NAMES.includes(params.get('type')) ? params.get('type') : 'ice';
 let sim = createSim(seed, { type });
 
-const SPEEDS = [1, 4, 15, 60];
+const SPEEDS = [1, 4, 15, 60, 240];
 let speed = 1, paused = false, selected = null, selectedRoom = null, tab = 'log';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -381,7 +381,7 @@ function setSpeed(s) {
   for (const b of document.querySelectorAll('[data-speed]')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === s));
 }
 function setPaused(p) { paused = p; $('play').textContent = p ? 'Play' : 'Pause'; $('play').setAttribute('aria-pressed', String(p)); }
-document.querySelector('.controls').addEventListener('click', (e) => {
+$('time').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'play') setPaused(!paused);
   else if (b.id === 'newseed') newStation();
@@ -401,7 +401,7 @@ function newStation(keepSeed) {
 window.addEventListener('keydown', (e) => {
   if (e.target.closest('input, textarea')) return;
   if (e.code === 'Space' && !e.target.closest('button')) { setPaused(!paused); e.preventDefault(); }
-  else if (['1', '2', '3', '4'].includes(e.key)) setSpeed(Number(e.key));
+  else if (['1', '2', '3', '4', '5'].includes(e.key)) setSpeed(Number(e.key));
   else if (e.key === 'b' || e.key === 'B') setTab(tab === 'books' ? 'log' : 'books');
   else if (e.key === 'Escape') { selected = null; selectedRoom = null; card(true); }
 });

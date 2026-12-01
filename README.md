@@ -56,7 +56,7 @@ node run.js --seed 3 --days 60 --check   # also checks determinism and save/rest
 | Key | Action |
 |---|---|
 | Space | Pause |
-| 1–4 | Speed (1, 4, 15, 60 minutes per frame) |
+| 1–5 | Speed (1, 4, 15, 60, 240 minutes per frame) |
 | B | Books tab |
 | "New station" button | New random seed |
 | Esc | Close the inspector |
