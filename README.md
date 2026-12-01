@@ -2,7 +2,7 @@
 
 A living space-station colony simulation. One station, its people, and the supply line that keeps them alive.
 
-Seventy colonists wake up on **Brennan's Belt**, an ice station in the Halvard Reach, years before it goes dark. Each one has a personality, needs, a job and a shift, a bunk, friends, rivals and a short memory. Nothing is scripted: shortages, friendships, feuds, fevers and failing machinery all come out of people and systems running into each other. You watch.
+Seventy colonists wake up on **Brennan's Belt**, an ice station in the Halvard Reach, years before it goes dark. The same sim also runs a mining station, a fuel refinery, a farm and a trade hub. Each one has a personality, needs, a job and a shift, a bunk, friends, rivals and a short memory. Nothing is scripted: shortages, friendships, feuds, fevers and failing machinery all come out of people and systems running into each other. You watch.
 
 ![The observer view](docs/observer.png)
 
@@ -16,6 +16,7 @@ Seventy colonists wake up on **Brennan's Belt**, an ice station in the Halvard R
 - **Things go wrong.** Pump failures, a thinning ice seam, fevers, micrometeorite strikes, held-up tenders. And occasionally right: a rich ice pocket.
 - **People come and go.** Unhappy colonists take passage out on the next tender. Newcomers arrive to fill the jobs the station is short of, if there are bunks and morale is decent.
 - **Books and a money ledger.** Wages, meals, bar tabs, sales, purchases, the Halvard Collective's weekly levy and its emergency subsidies. Money can only enter or leave through a named cause; anything else shows up as *untracked*, and it should always be zero.
+- **Station types.** Ice, mining, refinery, farm and trade hub, each with its own modules, crews, production lines, exports and imports. Stations without their own ice depend on water deliveries, which caps how many people they can hold. See [docs/station-types.md](docs/station-types.md) for what changes between types and what doesn't.
 - **Management.** Each day the administrator reassigns up to two people to whatever the station is short of: growers when food runs low, engineers when kit is failing, crews sized to what the population needs. Fear of running out of air, food or water, and recent deaths, weigh on morale. If the ice runs out, the Halvard Collective orders an evacuation and sends tenders until the station goes dark.
 - **Determinism.** The whole sim runs from one seed through a random generator whose state can be saved. The same seed always gives the same history, and a run saved halfway and restored ends in exactly the same place.
 
@@ -23,13 +24,13 @@ One tick is one in-world minute.
 
 ## The small model
 
-The full sim costs about 28 ms per station-day. `core/coarse.js` runs the same station with groups instead of people, one tick per day, at about 16 µs per station-day and 1.2 KB of state, so every station in a galaxy can run one. It shares every fixed rule with the full sim and learns the behaviour (attendance, consumption, morale, health, leaving) from runs of it across eleven stress scenarios. On held-out stations it tracks population and morale within about 3% and stocks within about 13%. See [docs/distillation.md](docs/distillation.md).
+The full sim costs about 28 ms per station-day. `core/coarse.js` runs the same station with groups instead of people, one tick per day, at about 16 µs per station-day and 1.2 KB of state, so every station in a galaxy can run one. It shares every fixed rule with the full sim and learns the behaviour (attendance, consumption, morale, health, leaving) from runs of it across five station types and eleven stress scenarios. One behaviour model works for every station type. On held-out stations it tracks population within about 2% for ice stations and about 7% for stations that live on imports. See [docs/distillation.md](docs/distillation.md).
 
-For many stations at once, `core/fleet.js` stores the small model column by column in typed arrays (458 bytes per station). It gives exactly the same numbers as `coarse.js` at about 1.5 µs per station-day, splits across worker threads with identical results, and can move dormant stations forward in big catch-up steps at about 0.7 µs per station-day. A thousand-station galaxy runs a year in about half a second. See [docs/scaling.md](docs/scaling.md).
+For many ice stations at once, `core/fleet.js` stores the small model column by column in typed arrays (458 bytes per station). It gives exactly the same numbers as `coarse.js` at about 1.5 µs per station-day, splits across worker threads with identical results, and can move dormant stations forward in big catch-up steps at about 0.7 µs per station-day. A thousand-station galaxy runs a year in about half a second. See [docs/scaling.md](docs/scaling.md).
 
 ```js
 import { createCoarse, runCoarse, saveCoarse } from './core/coarse.js';
-const station = createCoarse(42, { shipGap: 1.5 });   // same options as the full sim's scenarios
+const station = createCoarse(42, { type: 'mine', shipGap: 1.5 });   // same options as the full sim
 runCoarse(station, 365);                               // a year in a few milliseconds
 const save = saveCoarse(station);                      // about 1.2 KB
 ```
@@ -61,7 +62,7 @@ node run.js --seed 3 --days 60 --check   # also checks determinism and save/rest
 | Esc | Close the inspector |
 | Click | Inspect a colonist or a module |
 
-Add `?seed=42` to the observer URL to pick a world.
+Add `?type=mine&seed=42` to the observer URL to pick a station type and world, or use the type buttons.
 
 ## Layout
 
@@ -71,7 +72,7 @@ core/
   names.js     name pools
   station.js   deck-plan generation and module types
   ai.js        utility scoring with reasons
-  rules.js     fixed rules shared by both models: rates, prices, ships, incidents, scenarios
+  rules.js     fixed rules shared by both models: station types, rates, prices, ships, incidents, scenarios
   policy.js    management decisions shared by both models: trade, roster, crisis, evacuation
   sim.js       the full simulation: colonists, machines, ships, books, events, save/restore
   coarse.js    the small model: groups instead of people, one tick per day
@@ -93,7 +94,8 @@ The core has no browser code, so the same simulation runs in Node and in the pag
 4. Record, replay and fork interventions in the observer
 5. Androids as the uncounted workforce, and rare LLM-written log lines for big moments
 6. ~~Distilling the station into a small model that every station in a galaxy can run~~
-7. Plugging the small model into [The Charted Dark](https://charl.space)'s economy as each station's source of production, consumption and population
+7. ~~Station types: ice, mining, refinery, farm, trade hub~~
+8. Plugging the small model into [The Charted Dark](https://charl.space)'s economy as each station's source of production, consumption and population
 
 ## Credits
 

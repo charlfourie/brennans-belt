@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { createSim, runDays } from '../core/sim.js';
 import { SCENARIOS } from '../core/rules.js';
 
-export function runOne(scenario, seed, days) {
+export function runOne(scenario, seed, days, type = 'ice') {
   const t0 = performance.now();
-  const sim = createSim(seed, SCENARIOS[scenario]);
+  const sim = createSim(seed, { type, ...SCENARIOS[scenario] });
   runDays(sim, days);
   const ms = performance.now() - t0;
   const daysOut = sim.history.map((h) => {
@@ -20,7 +20,7 @@ export function runOne(scenario, seed, days) {
       stocks: Object.fromEntries(Object.entries(d.stocks).map(([k, v]) => [k, Math.round(v * 10) / 10])),
     };
   });
-  return { scenario, seed, days, ms, history: daysOut, departures: sim.departures };
+  return { type, scenario, seed, days, ms, history: daysOut, departures: sim.departures };
 }
 
 // Parallel map over jobs using child processes (one per core).
@@ -46,9 +46,9 @@ export async function runMany(jobs, days) {
       feed();
     }
   });
-  return results.sort((a, b) => a.scenario.localeCompare(b.scenario) || a.seed - b.seed);
+  return results.sort((a, b) => (a.type ?? '').localeCompare(b.type ?? '') || a.scenario.localeCompare(b.scenario) || a.seed - b.seed);
 }
 
 if (process.argv.includes('--worker')) {
-  process.on('message', ({ scenario, seed, days }) => process.send(runOne(scenario, seed, days)));
+  process.on('message', ({ scenario, seed, days, type }) => process.send(runOne(scenario, seed, days, type)));
 }

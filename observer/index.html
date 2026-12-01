@@ -32,6 +32,7 @@
   .controls button { min-width: 40px; height: 36px; padding: 0 8px; background: transparent; border: 1px solid var(--line2); border-radius: 18px; font: 500 13px var(--mono); }
   .controls button[aria-pressed="true"] { background: var(--ice); color: #0a1014; border-color: var(--ice); }
   .controls .wide { flex: 1 1 100%; border-radius: 6px; font-family: var(--sans); font-size: 14px; }
+  #types button { font: 500 13px var(--sans); border-radius: 6px; padding: 0 9px; }
   .sec { color: var(--dim); font-size: 12px; letter-spacing: .03em; margin-bottom: 6px; }
   .gauge { display: grid; grid-template-columns: 62px minmax(0, 1fr) 70px; align-items: center; gap: 8px; margin: 5px 0; font-size: 13px; }
   .gauge .tr { height: 8px; background: #16232a; border-radius: 4px; overflow: hidden; }
@@ -101,7 +102,8 @@
 <body>
 <div id="app">
   <aside id="left" aria-label="Station readouts">
-    <div><h1>Brennan's Belt</h1><div class="sub">Ice station · Halvard Reach · <span id="seed"></span></div></div>
+    <div><h1 id="title">Brennan's Belt</h1><div class="sub"><span id="kind">Ice station</span> · Halvard Reach · <span id="seed"></span></div></div>
+    <div class="controls" role="group" aria-label="Station type" id="types"></div>
     <div class="controls" role="group" aria-label="Time controls">
       <button id="play" aria-pressed="false">Pause</button>
       <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">4×</button>
@@ -109,6 +111,7 @@
       <button class="wide" id="newseed">New station</button>
     </div>
     <div><div class="sec">Life support</div><div id="gauges"></div></div>
+    <div id="cargoBox"><div class="sec">Cargo for sale</div><div id="cargo"></div></div>
     <div><div class="sec">People</div><div id="people"></div></div>
     <div><div class="sec">Supply line</div><div id="supply"></div></div>
     <div><div class="sec">Modules</div><div class="chips" id="chips"></div></div>

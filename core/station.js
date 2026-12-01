@@ -11,6 +11,10 @@ export const TYPES = {
   commons: { label: 'Commons',      color: '#8a5fa8' },
   med:     { label: 'Med bay',      color: '#d6d0c2' },
   dock:    { label: 'Docks',        color: '#4a5a7a' },
+  mine:    { label: 'Mine head',    color: '#b5835a' },
+  refinery:{ label: 'Refinery',     color: '#d9734e' },
+  workshop:{ label: 'Workshops',    color: '#5f8fa8' },
+  lab:     { label: 'Pharmacy lab', color: '#b3a1e6' },
   eng:     { label: 'Engineering',  color: '#767b86' },
   store:   { label: 'Stores',       color: '#7a6648' },
   admin:   { label: 'Admin',        color: '#4f6fb8' },
@@ -21,9 +25,8 @@ export const WEARS = W;
 
 export const LAYOUT = { cols: 8, rows: 6, bw: 7, bh: 5 };
 
-const COUNTS = Object.entries(ROOMS).filter(([t]) => t !== 'dock');
-
-export function generateStation(rng) {
+export function generateStation(rng, roomCounts = ROOMS) {
+  const COUNTS = Object.entries(roomCounts).filter(([t]) => t !== 'dock');
   const { cols, rows, bw, bh } = LAYOUT;
   const W = cols * (bw + 1) + 1;
   const H = rows * (bh + 1) + 1;

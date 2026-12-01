@@ -6,10 +6,12 @@ import { createSim, step, DAY, JOB_LABEL } from '../core/sim.js';
 import { TYPES, WEARS, roomAt } from '../core/station.js';
 import { hourOf } from '../core/ai.js';
 import { cover } from '../core/policy.js';
+import { STATION_TYPES, TYPE_NAMES, RATE } from '../core/rules.js';
 
 const params = new URLSearchParams(location.search);
 let seed = Number(params.get('seed')) || 1;
-let sim = createSim(seed);
+let type = TYPE_NAMES.includes(params.get('type')) ? params.get('type') : 'ice';
+let sim = createSim(seed, { type });
 
 const SPEEDS = [1, 4, 15, 60];
 let speed = 1, paused = false, selected = null, selectedRoom = null, tab = 'log';
@@ -23,6 +25,7 @@ const layer = document.createElement('canvas'), lctx = layer.getContext('2d');
 const HUE = {
   hab: '#c9926a', hydro: '#79b85f', ice: '#a9dcee', life: '#53bfb0', galley: '#e8b950', commons: '#cf86c3',
   med: '#ece6dc', dock: '#8b9bc4', eng: '#a9b0b6', store: '#a8875e', admin: '#7a9cf0', sealed: '#1b252b',
+  mine: '#c48a5c', refinery: '#e57a52', workshop: '#6fa3bf', lab: '#bba8f0',
 };
 const ACT = {
   work:   { color: '#7fd19b', tag: 'working' },
@@ -85,6 +88,10 @@ function tileAlpha(room, x, y) {
     case 'med': return (ly === 1 || ly === 3) && lx % 2 === 0 ? 0.75 : 0.12;
     case 'eng': return h < 40 ? 0.65 : 0.14;
     case 'store': return h < 62 ? 0.45 + (h % 25) / 100 : 0.13;
+    case 'mine': return h < 50 ? 0.55 + (h % 30) / 100 : 0.14;
+    case 'refinery': return ly % 2 === 0 && lx % 3 !== 1 ? 0.75 : 0.14;
+    case 'workshop': return (lx + ly) % 2 === 0 ? 0.65 : 0.15;
+    case 'lab': return lx % 2 === 1 ? 0.7 : 0.13;
     case 'dock': return 0.2;
     default: return 0.9;
   }
@@ -251,6 +258,9 @@ function gauge(label, v, max, coverDays, warnAt, badAt) {
 function leftRail() {
   const L = living(), st = sim.stocks, c = cover(st, L.length);
   $('seed').textContent = `seed ${seed}`;
+  $('title').textContent = sim.station.name; $('kind').textContent = sim.T.label;
+  const sells = Object.keys(sim.T.sell);
+  $('cargo').innerHTML = sells.map((k) => `<div class="stat"><span>${{ he3: 'Helium-3', o2: 'Oxygen' }[k] ?? k[0].toUpperCase() + k.slice(1)}</span><b>${fmt(st[k])}</b></div>`).join('');
   $('gauges').innerHTML =
     gauge('Air', st.o2, sim.caps.o2, c.o2, 3, 1.5) + gauge('Water', st.water, sim.caps.water, c.water, 3, 1.5)
     + gauge('Food', st.food, sim.caps.food, c.food, 4, 2) + gauge('Parts', st.parts, sim.caps.parts, null)
@@ -263,10 +273,11 @@ function leftRail() {
   const nextH = Math.max(0, Math.round((sim.nextShip - sim.tick) / 60));
   $('supply').innerHTML = `<div class="stat"><span>${sim.ship ? `The ${esc(sim.ship.name)}` : 'Next tender'}</span><b>${sim.ship ? 'unloading' : `${nextH} h`}</b></div>`
     + `<div class="stat"><span>Credits</span><b style="color:${sim.credits < 5000 ? 'var(--warn)' : ''}">${fmt(sim.credits)}</b></div>`
-    + `<div class="stat"><span>Fuel awaiting sale</span><b>${fmt(st.fuel)}</b></div>`;
+    + (sim.T.deposit ? `<div class="stat"><span>Seam left</span><b>${fmt(st.deposit)}</b></div>` : '');
 }
 function legends() {
-  $('chips').innerHTML = Object.entries(TYPES).filter(([k]) => k !== 'sealed')
+  $('types').innerHTML = TYPE_NAMES.map((t) => `<button data-type="${t}" aria-pressed="${t === type}">${STATION_TYPES[t].label.replace(/ station$/, '').replace('Agricultural', 'Farm').replace('Fuel refinery', 'Refinery')}</button>`).join('');
+  $('chips').innerHTML = Object.entries(TYPES).filter(([k]) => k !== 'sealed' && sim.station.byType[k].length)
     .map(([k, v]) => `<span><i style="background:${HUE[k]}"></i>${v.label}</span>`).join('');
   $('acts').innerHTML = Object.values(ACT).map((a) => `<span><i class="dot" style="background:${a.color}"></i>${a.tag}</span>`).join('');
 }
@@ -288,7 +299,7 @@ function logPane() {
 function crewPane() {
   const groups = {};
   for (const c of living()) (groups[c.job] ??= []).push(c);
-  const order = ['life', 'ice', 'hydro', 'eng', 'galley', 'med', 'dock', 'store', 'admin', 'none'];
+  const order = ['life', 'ice', 'mine', 'refinery', 'workshop', 'lab', 'hydro', 'eng', 'galley', 'med', 'dock', 'store', 'admin', 'none'];
   $('crew').innerHTML = order.filter((j) => groups[j]).map((j) => {
     const list = groups[j].sort((a, b) => a.last.localeCompare(b.last) || a.first.localeCompare(b.first));
     return `<h4><span>${JOB_LABEL[j]}s</span><span>${list.length}</span></h4>` + list.map((c) => {
@@ -302,7 +313,7 @@ function booksPane() {
   const row = (l, v) => `<div class="mini"><span>${l}</span><div class="tr"><div class="fi" style="width:${v / 10}%;background:${v < 450 ? '#ef6f5f' : '#53bfb0'}"></div></div><span>${Math.round(v / 10)}%</span></div>`;
   const ins = Object.entries(sim.ledger.in), outs = Object.entries(sim.ledger.out);
   $('books').innerHTML = `<h4 class="sec" style="margin-top:12px">Module condition</h4>`
-    + WEARS.map((t) => row(TYPES[t].label, cond(t))).join('')
+    + WEARS.filter((t) => sim.station.byType[t].length).map((t) => row(TYPES[t].label, cond(t))).join('')
     + (sim.rationing ? '<p style="color:var(--warn)">Hydroponics on water rationing</p>' : '')
     + `<h4 class="sec" style="margin-top:16px">Money in</h4>` + ins.map(([k, v]) => `<div class="ledger"><span>${esc(k)}</span><span>${fmt(v)}</span></div>`).join('')
     + `<h4 class="sec" style="margin-top:12px">Money out</h4>` + outs.map(([k, v]) => `<div class="ledger"><span>${esc(k)}</span><span>${fmt(v)}</span></div>`).join('')
@@ -374,13 +385,18 @@ document.querySelector('.controls').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'play') setPaused(!paused);
   else if (b.id === 'newseed') newStation();
+  else if (b.dataset.type) return;
   else if (b.dataset.speed) setSpeed(Number(b.dataset.speed));
 });
-function newStation() {
-  seed = 1 + Math.floor(Math.random() * 99999); sim = createSim(seed);
+$('types').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-type]'); if (!b) return;
+  type = b.dataset.type; newStation(seed);
+});
+function newStation(keepSeed) {
+  seed = keepSeed ?? 1 + Math.floor(Math.random() * 99999); sim = createSim(seed, { type });
   selected = null; selectedRoom = null; logSig = ''; trails.clear();
-  try { history.replaceState(null, '', `?seed=${seed}`); } catch { /* sandboxed frame */ }
-  paintLayer(); card(true);
+  try { history.replaceState(null, '', `?type=${type}&seed=${seed}`); } catch { /* sandboxed frame */ }
+  legends(); paintLayer(); card(true);
 }
 window.addEventListener('keydown', (e) => {
   if (e.target.closest('input, textarea')) return;

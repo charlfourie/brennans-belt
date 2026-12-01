@@ -8,18 +8,22 @@ export function flow(books, dir, cause, amount) {
   book[cause] = (book[cause] ?? 0) + amount;
 }
 
-// Selling and buying when a tender docks.
-export function trade(stocks, books, fuelPrice) {
-  const fuel = Math.floor(stocks.fuel);
-  const water = Math.max(0, Math.floor(stocks.water - R.SELL_WATER_ABOVE));
-  stocks.fuel -= fuel; stocks.water -= water;
-  const income = fuel * fuelPrice + water * R.SELL.water;
-  books.credits += income;
-  flow(books, 'in', 'fuel sales', fuel * fuelPrice);
-  flow(books, 'in', 'water sales', water * R.SELL.water);
+// Selling and buying when a tender docks. T is the resolved station (rules.resolveStation).
+export function trade(stocks, books, fuelPrice, T, pop = 0) {
+  const sold = {};
+  let income = 0;
+  for (const [k, keep] of Object.entries(T.sell)) {
+    const qty = Math.max(0, Math.floor(stocks[k] - keep));
+    const price = k === 'fuel' ? fuelPrice : R.SELL[k];
+    stocks[k] -= qty; sold[k] = qty;
+    income += qty * price;
+    books.credits += qty * price;
+    flow(books, 'in', `${k} sales`, qty * price);
+  }
   const load = {}, short = [];
-  for (const k of R.ORDER_PRIORITY) {
-    const [target, max] = R.ORDER[k];
+  for (const k of T.orderPriority) {
+    let [target, max] = T.order[k];
+    if (k === 'water' && !T.rooms.ice) target = Math.max(target, Math.min(R.START.caps.water, pop * R.IMPORT_WATER_PER_HEAD * R.IMPORT_WATER_DAYS));
     let qty = Math.floor(Math.min(max, Math.max(0, target - stocks[k])));
     const afford = Math.floor(Math.max(0, books.credits - R.CREDIT_BUFFER) / R.BUY[k]);
     if (qty > afford) { short.push(k); qty = afford; }
@@ -28,7 +32,7 @@ export function trade(stocks, books, fuelPrice) {
     flow(books, 'out', `${k} bought`, qty * R.BUY[k]);
     load[k] = qty;
   }
-  return { income, fuel, water, load, short };
+  return { income, sold, load, short };
 }
 
 // How many days each critical stock would last at the current headcount.
@@ -48,15 +52,25 @@ export function worry(stocks, pop, recentDeaths) {
   return w;
 }
 
+// Will the administrator take newcomers? Only with free bunks, decent morale and
+// enough air, food and water in the tanks to keep them.
+export function admitting(stocks, pop, morale) {
+  const c = cover(stocks, pop);
+  return morale > R.ARRIVE_MIN_MORALE && c.o2 >= R.ADMIT_COVER.o2 && c.food >= R.ADMIT_COVER.food && c.water >= R.ADMIT_COVER.water;
+}
+
 // Is the station in a crisis frightening enough that people flee on any ship?
 export function inCrisis(stocks, pop) {
   const c = cover(stocks, pop);
   return c.o2 < 1.5 || stocks.food < 1 || c.water < 0.7;
 }
 
-// The ice is gone and water is running out: the Collective orders an evacuation.
-export function evacuating(stocks, pop) {
-  return stocks.belt <= 0 && cover(stocks, pop).water < 5;
+// The seam is worked out: the Collective orders an evacuation. An ice station holds
+// on until its water runs low; a mine or refinery with nothing left to sell goes at once.
+export function evacuating(stocks, pop, T) {
+  if (!T.deposit) return false;
+  if (stocks.deposit > 0) return false;
+  return T.extract === 'ice' ? cover(stocks, pop).water < 5 : true;
 }
 
 // The administrator's daily roster: move people into whatever the station is
@@ -65,28 +79,33 @@ const DONORS = [['none', 0], ['admin', 1], ['store', 1], ['galley', 2], ['dock',
 
 // Crews the station needs to feed, water and air its people, from the fixed rates
 // and a planning assumption of how many minutes a worker puts in a day.
-export function plannedCrew(pop, staff) {
+export function plannedCrew(pop, T) {
   const per = (rate) => R.PLAN_MINUTES * rate;
-  const hydro = Math.ceil((pop * R.PLAN_FOOD_PER_HEAD) / per(R.RATE.hydro.food));
+  const has = (t) => (T.rooms[t] ?? 0) > 0;
+  const hydro = has('hydro') ? Math.ceil((pop * R.PLAN_FOOD_PER_HEAD * T.foodSelf) / per(R.RATE.hydro.food)) : 0;
   const life = Math.ceil(pop / per(R.RATE.life.o2));
-  const water = pop * R.PLAN_DRINK_PER_HEAD + hydro * per(-R.RATE.hydro.water) + life * per(-R.RATE.life.water);
-  const ice = Math.ceil(water / per(R.RATE.ice.water));
-  return { hydro, life, ice };
+  const plan = { hydro, life };
+  if (has('ice')) {
+    const water = pop * R.PLAN_DRINK_PER_HEAD + hydro * per(-R.RATE.hydro.water) + life * per(-R.RATE.life.water);
+    plan.ice = Math.ceil(water / per(R.RATE.ice.water));
+  }
+  return plan;
 }
 
-export function rosterMoves(staff, stocks, pop, condByType, targets) {
+export function rosterMoves(staff, stocks, pop, condByType, targets, T) {
   const s = { ...staff };
-  const plan = plannedCrew(pop, staff);
+  const plan = plannedCrew(pop, T);
   targets = { ...targets };
   for (const [job, n] of Object.entries(plan)) targets[job] = Math.max(targets[job] ?? 0, n);
+  const has = (t) => (T.rooms[t] ?? 0) > 0;
   const moves = [];
   for (let k = 0; k < 2; k++) {
     const c = cover(stocks, pop);
-    const minCond = Math.min(...R.WEARS.map((t) => condByType[t]));
+    const minCond = Math.min(...R.WEARS.filter(has).map((t) => condByType[t]));
     const need = [
       ['life', c.o2 < 3 ? (3 - c.o2) * 3 : 0],
-      ['hydro', c.food < 4 ? (4 - c.food) * 1.5 : 0],
-      ['ice', c.water < 3 ? (3 - c.water) * 2 : 0],
+      ['hydro', has('hydro') && c.food < 4 ? (4 - c.food) * 1.5 : 0],
+      ['ice', has('ice') && c.water < 3 ? (3 - c.water) * 2 : 0],
       ['eng', minCond < 600 && stocks.parts > 5 ? (600 - minCond) / 100 : 0],
     ];
     for (const [job, target] of Object.entries(targets)) {

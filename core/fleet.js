@@ -1,3 +1,4 @@
+// Ice stations only for now: other station types run in coarse.js.
 // A fleet of small-model stations stored column by column: one typed array per
 // field, one slot per station. stepFleet() is an exact port of coarse.js
 // (station i here matches createCoarse(seed_i, opts_i) number for number) with
@@ -5,21 +6,23 @@
 // a few big steps, for stations nobody is watching.
 
 import * as R from './rules.js';
+import { admitting } from './policy.js';
 import { PARAMS as P } from './coarse-params.js';
 
 const DAY = R.DAY;
-export const JOBS = ['none', ...Object.keys(R.JOBS)];           // column order inside staff[]
+const ICE = R.resolveStation({ type: 'ice' });
+export const JOBS = ['none', ...Object.keys(ICE.jobs)];         // column order inside staff[]
 const J = JOBS.length, JI = Object.fromEntries(JOBS.map((j, i) => [j, i]));
-const WEARS = R.WEARS, W = WEARS.length, WI = Object.fromEntries(WEARS.map((t, i) => [t, i]));
-const ROOMS_W = WEARS.map((t) => R.ROOMS[t]);
+const WEARS = R.WEARS.filter((t) => ICE.rooms[t]), W = WEARS.length, WI = Object.fromEntries(WEARS.map((t, i) => [t, i]));
+const ROOMS_W = WEARS.map((t) => ICE.rooms[t]);
 const WEAR_ROOMS = WEARS.flatMap((t, i) => Array(R.ROOMS[t]).fill(i));
-const STRIKE_ROOMS = Object.entries(R.ROOMS).filter(([t]) => !['hab', 'dock'].includes(t)).flatMap(([t, n]) => Array(n).fill(t in WI ? WI[t] : -1));
+const STRIKE_ROOMS = Object.entries(ICE.rooms).filter(([t]) => !['hab', 'dock'].includes(t)).flatMap(([t, n]) => Array(n).fill(t in WI ? WI[t] : -1));
 const BUNKS = R.ROOMS.hab * R.BUNKS_PER_HAB;
 const ATT_A = JOBS.map((j) => (P.attendance[j] ?? [360, 0])[0]), ATT_B = JOBS.map((j) => (P.attendance[j] ?? [360, 0])[1]);
-const ORDER = R.ORDER_PRIORITY;                                     // o2, water, parts, food, medicine
+const ORDER = ICE.orderPriority;                                    // o2, water, parts, food, medicine
 const DONORS = [['none', 0], ['admin', 1], ['store', 1], ['galley', 2], ['dock', 2], ['med', 2]];
 const I_ = R.INCIDENTS, PINC = R.INCIDENT_CHANCE;
-const STOCKS = ['food', 'water', 'o2', 'fuel', 'parts', 'medicine', 'belt'];
+const STOCKS = ['food', 'water', 'o2', 'fuel', 'parts', 'medicine', 'deposit'];
 const LEDGER = ['fuel', 'water', 'subsidy', 'arrive', 'o2B', 'waterB', 'partsB', 'foodB', 'medicineB', 'levy', 'leave'];
 
 const f64 = (n) => new Float64Array(n);
@@ -40,20 +43,21 @@ export function createFleet(specs) {
   for (const k of STOCKS) F[k] = f64(n);
   for (let i = 0; i < n; i++) {
     const { seed, opts = {} } = specs[i];
+    if (opts.type && opts.type !== 'ice') throw new Error('fleet.js runs ice stations only; use coarse.js for other types');
+    const T = R.resolveStation(opts);
     seedRng(F, i, seed ^ 0x5eed);
     const pop = Math.min(opts.pop ?? R.START.pop, BUNKS);
-    const targets = opts.jobs ?? R.JOBS;
+    const targets = T.jobs;
     let assigned = 0;
     for (const [job, t] of Object.entries(targets)) { const k = Math.min(t, pop - assigned); F.staff[i * J + JI[job]] = k; F.target[i * J + JI[job]] = t; assigned += k; }
     F.staff[i * J] = pop - assigned;
     F.morale[i] = P.start.morale; F.health[i] = P.start.health;
-    for (const k of STOCKS) F[k][i] = R.START.stocks[k];
-    if (opts.belt !== undefined) F.belt[i] = opts.belt;
+    for (const k of STOCKS) F[k][i] = T.stocks[k];
     F.credits[i] = opts.credits ?? R.START.credits; F.colMoney[i] = pop * 425;
     for (let w = 0; w < W; w++) F.cond[i * W + w] = 1000;
     F.nextShip[i] = R.START.firstShip; F.nextIncident[i] = -1;
     F.shipGap[i] = opts.shipGap ?? 1; F.incidentRate[i] = opts.incidentRate ?? 1;
-    F.fuelPrice[i] = opts.fuelPrice ?? R.SELL.fuel; F.iceYield[i] = opts.iceYield ?? 1;
+    F.fuelPrice[i] = opts.fuelPrice ?? R.SELL.fuel; F.iceYield[i] = T.yield;
     F.supply0[i] = F.credits[i] + F.colMoney[i];
   }
   return F;
@@ -108,7 +112,7 @@ function worryOf(F, i, pop, deaths) {
   return w + Math.min(deaths, 3) * 120;
 }
 const crisisOf = (F, i, pop) => { const p = Math.max(1, pop); return F.o2[i] / p < 1.5 || F.food[i] < 1 || F.water[i] / (6 * p) < 0.7; };
-const evacOf = (F, i, pop) => F.belt[i] <= 0 && F.water[i] / (6 * Math.max(1, pop)) < 5;
+const evacOf = (F, i, pop) => F.deposit[i] <= 0 && F.water[i] / (6 * Math.max(1, pop)) < 5;
 
 function incident(F, i, at) {
   const roll = ri(F, i, 100);
@@ -127,13 +131,12 @@ function shipCalls(F, i, end) {
     const at = F.nextShip[i];
     F.ships[i]++;
     // trade(): sell, then buy as far as the books allow
-    const fuel = Math.floor(F.fuel[i]);
-    const water = Math.max(0, Math.floor(F.water[i] - R.SELL_WATER_ABOVE));
-    F.fuel[i] -= fuel; F.water[i] -= water;
-    F.credits[i] += fuel * F.fuelPrice[i] + water * R.SELL.water;
-    led(F, i, 'fuel', fuel * F.fuelPrice[i]); led(F, i, 'water', water * R.SELL.water);
+    const fuel = Math.max(0, Math.floor(F.fuel[i] - ICE.sell.fuel));
+    F.fuel[i] -= fuel; F.credits[i] += fuel * F.fuelPrice[i]; led(F, i, 'fuel', fuel * F.fuelPrice[i]);
+    const water = Math.max(0, Math.floor(F.water[i] - ICE.sell.water));
+    F.water[i] -= water; F.credits[i] += water * R.SELL.water; led(F, i, 'water', water * R.SELL.water);
     for (let o = 0; o < ORDER.length; o++) {
-      const k = ORDER[o], [target, max] = R.ORDER[k];
+      const k = ORDER[o], [target, max] = ICE.order[k];
       let qty = Math.floor(Math.min(max, Math.max(0, target - F[k][i])));
       const afford = Math.floor(Math.max(0, F.credits[i] - R.CREDIT_BUFFER) / R.BUY[k]);
       if (qty > afford) qty = afford;
@@ -158,7 +161,8 @@ function shipCalls(F, i, end) {
       remove(F, i, leavers); F.left[i] += leavers;
     }
     const free = BUNKS - population(F, i);
-    if (!evac && free > 0 && F.morale[i] > R.ARRIVE_MIN_MORALE) {
+    const popNow = population(F, i);
+    if (!evac && free > 0 && admitting({ o2: F.o2[i], food: F.food[i], water: F.water[i] }, popNow, F.morale[i])) {
       const n = Math.min(free, rr(F, i, 0, 3));
       for (let q = 0; q < n; q++) {
         F.staff[i * J + neediestJob(F, i)]++;
@@ -166,6 +170,7 @@ function shipCalls(F, i, end) {
       }
       F.arrived[i] += n;
     }
+    if (!population(F, i)) { F.nextShip[i] = Infinity; break; } // nobody left to call on
     const late = rc(F, i, R.SHIP_LATE_CHANCE) ? rr(F, i, ...R.SHIP_LATE_DAYS) * DAY : 0;
     F.nextShip[i] = at + R.SHIP_MIN_STAY + Math.round((rr(F, i, ...R.SHIP_GAP_DAYS) * DAY + rr(F, i, -180, 180) + late) * F.shipGap[i]);
   }
@@ -247,19 +252,7 @@ function stepStation(F, i, start, end, day) {
   for (let j = 1; j < J; j++) { const s = F.staff[o + j]; WORK[j] = s ? s * Math.max(0, ATT_A[j] + ATT_B[j] * m / 1000) : 0; }
   const iceFrac = F.iceUntil[i] > start ? Math.min(1, (F.iceUntil[i] - start) / DAY) : 0;
   const iceMult = (1 + (F.iceX[i] - 1) * iceFrac) * F.iceYield[i];
-  if (F.belt[i] > 0) {
-    const w = Math.min(eff(F, ow, J_ICE, WI.ice) * R.RATE.ice.water * iceMult, F.belt[i]);
-    F.belt[i] -= w; F.water[i] += w;
-  }
-  {
-    const e = Math.min(eff(F, ow, J_LIFE, WI.life), F.water[i] / -R.RATE.life.water);
-    F.water[i] += R.RATE.life.water * e; F.o2[i] += R.RATE.life.o2 * e; F.fuel[i] += R.RATE.life.fuel * e;
-  }
-  F.rationing[i] = F.water[i] < R.HYDRO_WATER_RESERVE ? 1 : 0;
-  if (!F.rationing[i]) {
-    const e = Math.min(eff(F, ow, J_HYDRO, WI.hydro), (F.water[i] - R.HYDRO_WATER_RESERVE) / -R.RATE.hydro.water);
-    F.water[i] += R.RATE.hydro.water * e; F.food[i] += R.RATE.hydro.food * e;
-  }
+  machines(F, i, ow, iceMult, 1);
 
   const pop = population(F, i);
   consume(F, i, pop, 1);
@@ -298,6 +291,30 @@ function stepStation(F, i, start, end, day) {
   F.rivals[i] = Math.max(0, 0 + rb[0] * 1 + rb[1] * F.rivals[i]);
   F.morale[i] = p3 ? clamp(0 + mb[0] * 1 + mb[1] * F.morale[i] + mb[2] * worryOf(F, i, p3, recent) + mb[3] * late + mb[4] * F.health[i] + mb[5] * F.friends[i] + mb[6] * F.rivals[i]) : 0;
   F.day[i] = day;
+}
+
+// The machines, in the same order and arithmetic as coarse.js: ice, life support, farms.
+const RI = R.RATE.ice, RL = R.RATE.life, RH = R.RATE.hydro;
+function machines(F, i, ow, iceMult, k) {
+  F.rationing[i] = 0;
+  if (WORK[J_ICE]) {
+    let e = (k === 1 ? eff(F, ow, J_ICE, WI.ice) : k * eff(F, ow, J_ICE, WI.ice)) * iceMult;
+    e = Math.min(e, Math.max(0, F.deposit[i]) / -RI.deposit);
+    F.water[i] += RI.water * e; F.deposit[i] += RI.deposit * e;
+  }
+  if (WORK[J_LIFE]) {
+    let e = (k === 1 ? eff(F, ow, J_LIFE, WI.life) : k * eff(F, ow, J_LIFE, WI.life)) * 1;
+    e = Math.min(e, Math.max(0, F.water[i]) / -RL.water);
+    F.water[i] += RL.water * e; F.o2[i] += RL.o2 * e; F.fuel[i] += RL.fuel * e;
+  }
+  if (WORK[J_HYDRO]) {
+    if (F.water[i] < R.HYDRO_WATER_RESERVE) F.rationing[i] = 1;
+    else {
+      let e = (k === 1 ? eff(F, ow, J_HYDRO, WI.hydro) : k * eff(F, ow, J_HYDRO, WI.hydro)) * 1;
+      e = Math.min(e, Math.max(0, F.water[i] - R.HYDRO_WATER_RESERVE) / -RH.water);
+      F.food[i] += RH.food * e; F.water[i] += RH.water * e;
+    }
+  }
 }
 
 // People eat, drink and breathe for k days; OUT[] gets the average hours per day without.
@@ -374,12 +391,7 @@ export function catchUp(F, i, days, maxStep = 14, cutAtEvents = true) {
     for (let j = 1; j < J; j++) { const s = F.staff[o + j]; WORK[j] = s ? s * Math.max(0, ATT_A[j] + ATT_B[j] * m / 1000) : 0; }
     const iceFrac = F.iceUntil[i] > start ? Math.min(1, (F.iceUntil[i] - start) / (k * DAY)) : 0;
     const iceMult = (1 + (F.iceX[i] - 1) * iceFrac) * F.iceYield[i];
-    if (F.belt[i] > 0) { const w = Math.min(k * eff(F, ow, J_ICE, WI.ice) * R.RATE.ice.water * iceMult, F.belt[i]); F.belt[i] -= w; F.water[i] += w; }
-    { const e = Math.min(k * eff(F, ow, J_LIFE, WI.life), F.water[i] / -R.RATE.life.water); F.water[i] += R.RATE.life.water * e; F.o2[i] += R.RATE.life.o2 * e; F.fuel[i] += R.RATE.life.fuel * e; }
-    if (F.water[i] >= R.HYDRO_WATER_RESERVE) {
-      const e = Math.min(k * eff(F, ow, J_HYDRO, WI.hydro), (F.water[i] - R.HYDRO_WATER_RESERVE) / -R.RATE.hydro.water);
-      F.water[i] += R.RATE.hydro.water * e; F.food[i] += R.RATE.hydro.food * e;
-    }
+    machines(F, i, ow, iceMult, k);
     const pop = population(F, i);
     consume(F, i, pop, k);
     if (F.food[i] < 50 || F.water[i] < 80 || F.o2[i] < 60) F.shortHours[i] += 24 * k;

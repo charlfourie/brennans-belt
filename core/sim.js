@@ -6,7 +6,7 @@ import { FIRST, LAST, SHIPS } from './names.js';
 import { generateStation } from './station.js';
 import { scoreActions, hourOf, onShift } from './ai.js';
 import * as R from './rules.js';
-import { flow, trade, worry, rosterMoves, inCrisis, evacuating } from './policy.js';
+import { flow, trade, worry, rosterMoves, inCrisis, evacuating, admitting } from './policy.js';
 
 export const DAY = R.DAY;
 const { WEARS, RATE, WAGE, MEAL, TAB } = R;
@@ -17,7 +17,10 @@ const SHIFTS = { galley: [6, 14], admin: [8], store: [8], dock: [6, 14] };
 export const JOB_LABEL = {
   hydro: 'Grower', ice: 'Ice cracker', life: 'Life-support tech', galley: 'Cook', med: 'Medic',
   dock: 'Dock hand', eng: 'Engineer', store: 'Storekeeper', admin: 'Clerk', none: 'Between jobs',
+  mine: 'Miner', refinery: 'Refinery hand', workshop: 'Machinist', lab: 'Pharmacist',
 };
+
+const GOOD_WORD = { he3: 'helium-3', o2: 'oxygen' };
 
 function newAcc() {
   return {
@@ -29,11 +32,13 @@ function newAcc() {
 
 export function createSim(seed = 1, opts = {}) {
   const rng = new Rng(seed);
-  const station = generateStation(rng);
+  const T = R.resolveStation(opts);
+  const station = generateStation(rng, T.rooms);
+  station.name = T.name;
   const sim = {
     seed, rng, tick: 0, station,
     colonists: [], relations: new Map(),
-    stocks: { ...R.START.stocks, belt: opts.belt ?? R.START.stocks.belt }, caps: { ...R.START.caps },
+    T, stocks: { ...T.stocks }, caps: { ...R.START.caps },
     credits: opts.credits ?? R.START.credits,
     ledger: { in: {}, out: {}, untracked: 0, supply: 0 },
     events: [], history: [], departures: [],
@@ -41,7 +46,7 @@ export function createSim(seed = 1, opts = {}) {
     counters: { deaths: 0, left: 0, arrived: 0, friendships: 0, rivalries: 0, shortHours: 0 },
     flags: {}, workMinutes: {}, mods: {},
     opts: { shipGap: 1, incidentRate: 1, fuelPrice: R.SELL.fuel, iceYield: 1, ...opts },
-    jobTargets: opts.jobs ?? R.JOBS,
+    jobTargets: T.jobs,
     acc: newAcc(), recentDeaths: [],
   };
 
@@ -232,7 +237,7 @@ export function step(sim) {
 
     let harm = 0;
     if (n.full <= 0) harm += 0.3;
-    if (n.hyd <= 0) harm += 0.7;
+    if (n.hyd <= 0) harm += R.THIRST_HARM;
     if (stocks.o2 <= 0) harm += R.O2_HARM;
     if (harm) n.health = clamp(n.health - harm);
     else if (n.full > 300 && n.hyd > 300 && n.energy > 200) n.health = clamp(n.health + 0.15);
@@ -310,18 +315,20 @@ function produce(sim) {
   for (const [id, mins] of Object.entries(sim.workMinutes)) {
     const room = station.rooms[id];
     sim.acc.workMin[room.type] = (sim.acc.workMin[room.type] ?? 0) + mins;
-    const eff = mins * (Math.max(room.condition, R.COND_FLOOR) / 1000) * (room.type === 'ice' ? iceMod(sim) * sim.opts.iceYield : 1);
+    const eff = mins * (Math.max(room.condition, R.COND_FLOOR) / 1000) * (room.type === sim.T.extract ? iceMod(sim) * sim.T.yield : 1);
     const rate = RATE[room.type];
     if (rate) {
-      if (room.type === 'ice' && stocks.belt <= 0) continue;
-      if ((rate.water ?? 0) < 0 && stocks.water < -rate.water * eff) continue;
-      if (room.type === 'hydro' && stocks.water < R.HYDRO_WATER_RESERVE) { sim.rationing = true; continue; }
+      if (rate.deposit && stocks.deposit <= 0) continue;
+      let starved = false;
+      for (const [k, v] of Object.entries(rate)) if (v < 0 && k !== 'deposit' && stocks[k] < -v * eff) starved = true;
+      if (starved) continue;
+      if (R.WATER_USERS_RATIONED.includes(room.type) && stocks.water < R.HYDRO_WATER_RESERVE) { sim.rationing = true; continue; }
       for (const [k, v] of Object.entries(rate)) {
         const before = stocks[k];
         stocks[k] = Math.max(0, stocks[k] + v * eff);
         if (caps[k] !== undefined) stocks[k] = Math.min(caps[k], stocks[k]);
-        if (k === 'belt') continue;
-        if (v > 0) sim.acc.prod[k] += stocks[k] - before; else sim.acc.use[room.type] += before - stocks[k];
+        if (k === 'deposit') continue;
+        if (v > 0) sim.acc.prod[k] = (sim.acc.prod[k] ?? 0) + stocks[k] - before; else sim.acc.use[room.type] = (sim.acc.use[room.type] ?? 0) + before - stocks[k];
       }
     } else if (room.type === 'eng' && stocks.parts > 0) {
       let worst = null;
@@ -355,13 +362,13 @@ function incident(sim) {
   const I = R.INCIDENTS;
   sim.acc.incidents.push(roll < I.breakdown ? 'breakdown' : roll < I.thinSeam ? 'thinSeam' : roll < I.fever ? 'fever' : roll < I.strike ? 'strike' : roll < I.richPocket ? 'richPocket' : 'delay');
   if (roll < I.breakdown) {
-    const room = rng.pick(station.rooms.filter((r) => ['hydro', 'ice', 'life', 'galley', 'med'].includes(r.type)));
+    const room = rng.pick(station.rooms.filter((r) => WEARS.includes(r.type)));
     room.condition = Math.min(room.condition, rng.range(150, 400));
     log(sim, `${rng.pick(['Pump failure', 'Coolant leak', 'Seized compressor', 'Electrical fire'])} in ${room.name}. Engineers are on it.`, 'warn');
   } else if (roll < I.thinSeam) {
     const days = rng.range(3, 7);
     sim.mods.ice = { x: 0.55, until: sim.tick + days * DAY };
-    log(sim, `The ice seam has thinned. Crackers expect half loads for about ${days} days.`, 'warn');
+    log(sim, `${R.SEAM_WORDS[sim.T.extract][0]} for about ${days} days.`, 'warn');
   } else if (roll < I.fever) {
     const hab = rng.pick(station.byType.hab);
     const sick = living.filter((c) => c.home === hab.id || rng.chance(0.06));
@@ -376,7 +383,7 @@ function incident(sim) {
   } else if (roll < I.richPocket) {
     const days = rng.range(2, 5);
     sim.mods.ice = { x: 1.5, until: sim.tick + days * DAY };
-    log(sim, `Crackers hit a rich ice pocket. Output is up for a few days.`, 'station');
+    log(sim, `${R.SEAM_WORDS[sim.T.extract][1]}. Output is up for a few days.`, 'station');
   } else {
     sim.nextShip += rng.range(1, 3) * DAY;
     log(sim, 'Word on the comms: the next tender has been held up at Kell Station.', 'warn');
@@ -394,17 +401,18 @@ function ships(sim) {
 
     // Sell what we can spare.
     sim.acc.ships++;
-    const { income, fuel, water, load, short } = trade(sim.stocks, sim, sim.opts.fuelPrice);
+    const { income, sold, load, short } = trade(sim.stocks, sim, sim.opts.fuelPrice, sim.T, sim.colonists.reduce((a, c) => a + (c.alive && !c.gone), 0));
     ship.load = load;
     for (const k of Object.keys(load)) ship.cargo += load[k];
-    log(sim, `The ${ship.name} docked at ${dock.name}. Sold ${fuel} fuel and ${water} water for ${income.toLocaleString('en')} cr.`, 'ship');
+    const what = Object.entries(sold).filter(([, q]) => q > 0).map(([k, q]) => `${q} ${GOOD_WORD[k] ?? k}`).join(', ') || 'nothing';
+    log(sim, `The ${ship.name} docked at ${dock.name}. Sold ${what} for ${income.toLocaleString('en')} cr.`, 'ship');
     if (short.length) log(sim, `The books couldn't cover a full order of ${short.join(' and ')}.`, 'warn');
   }
 
   const ship = sim.ship;
   if (!ship) {
     const pop = sim.colonists.reduce((a, c) => a + (c.alive && !c.gone), 0);
-    const evac = pop > 0 && (sim.flags.evac ||= evacuating(stocks, pop));
+    const evac = pop > 0 && (sim.flags.evac ||= evacuating(stocks, pop, sim.T));
     const dire = evac || stocks.water < 200 || stocks.food < 80 || stocks.o2 < 80;
     if (dire && pop > 0 && sim.nextShip - sim.tick > DAY / 2 && sim.tick - (sim.flags.reliefAt ?? -1e9) > (evac ? R.EVAC_RELIEF_DAYS : R.RELIEF_GAP_DAYS) * DAY) {
       sim.flags.reliefAt = sim.tick;
@@ -439,9 +447,9 @@ function departShip(sim) {
   const rec = { day: sim.tick / DAY, pop: before.length, morale: before.reduce((a, c) => a + c.morale, 0) / Math.max(1, before.length),
     low: before.filter((c) => c.lowDays >= R.LOW_DAYS_TO_LEAVE).length, left: 0 };
   const crisis = inCrisis(sim.stocks, before.length);
-  const evac = (sim.flags.evac ||= evacuating(sim.stocks, before.length));
+  const evac = (sim.flags.evac ||= evacuating(sim.stocks, before.length, sim.T));
   rec.crisis = crisis; rec.evac = evac;
-  if (evac && !sim.flags.evacAnnounced) { sim.flags.evacAnnounced = true; log(sim, `The ice is gone. The Halvard Collective has ordered ${sim.station.name} evacuated.`, 'death'); }
+  if (evac && !sim.flags.evacAnnounced) { sim.flags.evacAnnounced = true; log(sim, `The seam is worked out. The Halvard Collective has ordered ${sim.station.name} evacuated.`, 'death'); }
   for (const c of sim.colonists) {
     if (!c.alive || c.gone) continue;
     if (evac) {
@@ -468,7 +476,7 @@ function departShip(sim) {
   const living = sim.colonists.filter((c) => c.alive && !c.gone);
   const avgMorale = living.reduce((s, c) => s + c.morale, 0) / Math.max(1, living.length);
   const free = freeBunks(sim);
-  if (!evac && free.length && avgMorale > R.ARRIVE_MIN_MORALE) {
+  if (!evac && free.length && admitting(sim.stocks, living.length, avgMorale)) {
     const n = Math.min(free.length, rng.range(0, 3));
     for (let i = 0; i < n; i++) {
       const job = neediestJob(sim);
@@ -483,6 +491,7 @@ function departShip(sim) {
   }
   log(sim, `The ${ship.name} cast off.`, 'ship');
   sim.ship = null;
+  if (!sim.colonists.some((c) => c.alive && !c.gone)) { sim.nextShip = Infinity; return; } // nobody left to call on
   const late = rng.chance(R.SHIP_LATE_CHANCE) ? rng.range(...R.SHIP_LATE_DAYS) * DAY : 0;
   sim.nextShip = sim.tick + Math.round((rng.range(...R.SHIP_GAP_DAYS) * DAY + rng.range(-180, 180) + late) * sim.opts.shipGap);
   if (late) sim.flags.lateShip = true;
@@ -528,7 +537,8 @@ function hourly(sim) {
   warnOnce(sim, 'food', stocks.food < 150, 'Galley stores are running low.', 'Food stores are back up.');
   warnOnce(sim, 'water', stocks.water < 200, 'Water tanks are running low.', 'Water is flowing again.');
   warnOnce(sim, 'o2', stocks.o2 < 100, 'Oxygen reserve is dangerously low.', 'Oxygen reserve recovering.');
-  for (const t of ['hydro', 'ice', 'life']) {
+  for (const t of new Set(['hydro', 'ice', 'life', sim.T.extract])) {
+    if (!sim.station.byType[t].length) continue;
     const worst = Math.min(...sim.station.byType[t].map((r) => r.condition));
     warnOnce(sim, `wear-${t}`, worst < 350, `${sim.station.byType[t][0].name.replace(/ [A-F]\d$/, '')} equipment is failing for lack of maintenance.`, null);
   }
@@ -543,6 +553,7 @@ function daily(sim) {
   const { rng } = sim;
   const day = sim.tick / DAY;
   roster(sim);
+  if (sim.T.feesPerDay) { sim.credits += sim.T.feesPerDay; flow(sim, 'in', 'trade fees', sim.T.feesPerDay); }
   // Wages, if the books can cover them.
   const payroll = sim.colonists.filter((c) => c.alive && !c.gone && c.job !== 'none');
   const canPay = sim.credits >= payroll.length * WAGE;
@@ -595,8 +606,8 @@ function roster(sim) {
   const staff = {};
   for (const c of living) staff[c.job] = (staff[c.job] ?? 0) + 1;
   const cond = {};
-  for (const t of WEARS) cond[t] = sim.station.byType[t].reduce((a, r) => a + r.condition, 0) / sim.station.byType[t].length;
-  const moves = rosterMoves(staff, sim.stocks, living.length, cond, sim.jobTargets);
+  for (const t of WEARS) if (sim.station.byType[t].length) cond[t] = sim.station.byType[t].reduce((a, r) => a + r.condition, 0) / sim.station.byType[t].length;
+  const moves = rosterMoves(staff, sim.stocks, living.length, cond, sim.jobTargets, sim.T);
   for (const [from, to] of moves) {
     const c = living.find((x) => x.job === from);
     const rooms = sim.station.byType[to];
@@ -617,7 +628,7 @@ function detail(sim, living) {
   const staff = {};
   for (const c of living) staff[c.job] = (staff[c.job] ?? 0) + 1;
   const cond = {};
-  for (const t of WEARS) cond[t] = sim.station.byType[t].reduce((a, r) => a + r.condition, 0) / sim.station.byType[t].length;
+  for (const t of WEARS) if (sim.station.byType[t].length) cond[t] = sim.station.byType[t].reduce((a, r) => a + r.condition, 0) / sim.station.byType[t].length;
   return {
     ...sim.acc, staff, cond,
     health: living.reduce((a, c) => a + c.needs.health, 0) / n,
