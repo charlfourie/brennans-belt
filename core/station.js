@@ -1,5 +1,7 @@
 // The station's deck plan: a grid of modules separated by corridors, generated from the seed.
 
+import { ROOMS, WEARS as W } from './rules.js';
+
 export const TYPES = {
   hab:     { label: 'Hab berths',   color: '#a3795c' },
   hydro:   { label: 'Hydroponics',  color: '#3f7a46' },
@@ -15,15 +17,11 @@ export const TYPES = {
   sealed:  { label: 'Sealed',       color: '#2a2d34' },
 };
 
-// Modules that wear down and need engineers.
-export const WEARS = ['hydro', 'ice', 'life', 'galley', 'med'];
+export const WEARS = W;
 
 export const LAYOUT = { cols: 8, rows: 6, bw: 7, bh: 5 };
 
-const COUNTS = [
-  ['hab', 13], ['hydro', 6], ['ice', 3], ['life', 3], ['galley', 3], ['commons', 4],
-  ['med', 2], ['eng', 3], ['store', 4], ['admin', 1],
-];
+const COUNTS = Object.entries(ROOMS).filter(([t]) => t !== 'dock');
 
 export function generateStation(rng) {
   const { cols, rows, bw, bh } = LAYOUT;
