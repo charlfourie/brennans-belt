@@ -347,21 +347,33 @@ function scanEvents() {
   let major = false;
   const ev = sim.events;
   for (let i = ev.length - 1; i >= 0 && ev[i].seq > seenSeq; i--) {
-    if (tierOf(ev[i]) === 3) { banners.unshift(ev[i]); major = true; }
+    if (tierOf(ev[i]) === 3) { banners.unshift({ e: ev[i], at: performance.now() }); major = true; }
   }
   seenSeq = sim.eventSeq ?? 0;
-  if (banners.length > 4) banners.splice(0, banners.length - 4);
+  if (banners.length > 3) banners.splice(0, banners.length - 3); // keep only the latest few
   return major;
 }
 function banner(now) {
   const b = $('banner');
+  placeBanner(b);
   if (now < bannerUntil) return;
-  const e = banners.shift();
+  while (banners.length && now - banners[0].at > 8000) banners.shift(); // stale: the sim has moved on
+  const e = banners.shift()?.e;
   if (!e) { b.classList.remove('on'); return; }
   b.innerHTML = `<small>DAY ${Math.floor(e.t / DAY) + 1} · ${hhmm(e.t)}${banners.length ? ` · ${banners.length} more` : ''}</small>${esc(e.text)}`;
   b.classList.add('on');
   bannerUntil = now + (banners.length ? 2600 : 4200);
 }
+// Keep the banner clear of the inspector card: centre it in the space left of the card.
+function placeBanner(b) {
+  const box = $('card');
+  const pane = $('centre').getBoundingClientRect();
+  if (box.classList.contains('hidden')) { b.style.left = '50%'; b.style.maxWidth = ''; return; }
+  const free = box.getBoundingClientRect().left - pane.left - 24;
+  b.style.left = `${Math.max(12, free / 2 + 12)}px`;
+  b.style.maxWidth = `${Math.max(180, free - 8)}px`;
+}
+
 function setPauseMajor(on) {
   pauseMajor = on; $('pausemajor').setAttribute('aria-pressed', String(on));
   try { localStorage.setItem('bb-pause-major', on ? '1' : '0'); } catch { /* storage unavailable */ }
