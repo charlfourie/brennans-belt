@@ -1,0 +1,11 @@
+{
+  "name": "brennans-belt",
+  "version": "0.1.0",
+  "description": "A living space-station colony simulation. One station, its people, and the supply line that keeps them alive.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "sim": "node run.js",
+    "build": "node build.js"
+  }
+}
