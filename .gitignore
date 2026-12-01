@@ -2,4 +2,5 @@ node_modules/
 dist/
 data/*.json
 !data/fit-report.json
+!data/fit-by-type.json
 .DS_Store
