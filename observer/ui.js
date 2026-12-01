@@ -283,19 +283,90 @@ function legends() {
 }
 
 // ---------- right rail ----------
-let logSig = '';
-function logPane() {
-  const ev = sim.events;
-  const sig = ev.length + ':' + (ev.length ? ev[ev.length - 1].t : 0);
-  if (sig === logSig) return; logSig = sig;
-  let html = '', lastDay = -1;
-  for (const e of ev.slice(-120).reverse()) {
-    const d = Math.floor(e.t / DAY) + 1;
-    if (d !== lastDay) { html += `<div class="day">DAY ${d}</div>`; lastDay = d; }
-    html += `<div class="ev k-${e.kind}"><span class="t">${hhmm(e.t)}</span><span>${esc(e.text)}</span></div>`;
+// The log reads at any speed: events are tiered, minor ones fold into a
+// per-day summary as the speed rises, and the log holds still while you read it.
+const MINOR_TEXT = /cast off|Admin reassigned|arrived on the|Output is up|is coming in|rush order|back up|flowing again|recovering/;
+const tierOf = (e) => (e.kind === 'death' ? 3 : e.kind === 'friend' || e.kind === 'rival' || e.kind === 'info' || MINOR_TEXT.test(e.text) ? 1 : 2);
+const minorWord = (e) => (e.kind === 'friend' ? 'friendship' : /shouting/.test(e.text) ? 'argument' : e.kind === 'rival' ? 'rivalry'
+  : /arrived on/.test(e.text) ? 'arrival' : /reassigned/.test(e.text) ? 'reassignment' : /cast off/.test(e.text) ? 'departure' : 'other event');
+const plural = (w, n) => (n === 1 ? w : w === 'rivalry' ? 'rivalries' : `${w}s`);
+const expanded = new Set();
+let logSig = '', lastShownSeq = 0;
+function logPane(force) {
+  const box = $('log'), ev = sim.events;
+  const newest = ev.length ? ev[ev.length - 1].seq : 0;
+  if (!force && (box.matches(':hover') || box.scrollTop > 4)) {          // reading: hold still
+    let n = 0; for (let i = ev.length - 1; i >= 0 && ev[i].seq > lastShownSeq; i--) n++;
+    pill(n); return;
   }
-  $('log').innerHTML = html;
+  const sig = `${newest}:${speed}:${[...expanded].join(',')}`;
+  if (sig === logSig && !force) return;
+  logSig = sig; lastShownSeq = newest; pill(0);
+  const minTier = speed <= 2 ? 1 : 2, maxLines = speed >= 4 ? 4 : Infinity;
+  const days = new Map();
+  for (let i = ev.length - 1; i >= 0 && days.size < 40; i--) {
+    const d = Math.floor(ev[i].t / DAY) + 1;
+    if (!days.has(d)) days.set(d, []);
+    days.get(d).push(ev[i]);
+  }
+  let html = '';
+  for (const [d, list] of days) {
+    const open = expanded.has(d);
+    const shown = open ? list : list.filter((e) => tierOf(e) >= minTier)
+      .sort((a, b) => tierOf(b) - tierOf(a) || b.seq - a.seq).slice(0, maxLines).sort((a, b) => b.seq - a.seq);
+    const hidden = list.filter((e) => !shown.includes(e));
+    html += `<div class="day">DAY ${d}</div>`;
+    for (const e of shown) html += `<div class="ev k-${e.kind}${tierOf(e) === 3 ? ' major' : ''}"><span class="t">${hhmm(e.t)}</span><span>${esc(e.text)}</span></div>`;
+    if (hidden.length) {
+      const counts = new Map();
+      for (const e of hidden) { const w = tierOf(e) === 1 ? minorWord(e) : 'other event'; counts.set(w, (counts.get(w) ?? 0) + 1); }
+      const words = [...counts].sort((a, b) => b[1] - a[1]).map(([w, n]) => `${n} ${plural(w, n)}`).join(' · ');
+      html += `<button class="more" data-day="${d}">${words}<span>show</span></button>`;
+    } else if (open) html += `<button class="more" data-day="${d}">Fold this day<span>hide</span></button>`;
+  }
+  box.innerHTML = html;
 }
+function pill(n) {
+  const p = $('newpill');
+  p.classList.toggle('hidden', !n || tab !== 'log');
+  if (n) p.textContent = `${n} new ↑`;
+}
+$('log').addEventListener('click', (e) => {
+  const b = e.target.closest('.more'); if (!b) return;
+  const d = Number(b.dataset.day);
+  if (expanded.has(d)) expanded.delete(d); else expanded.add(d);
+  logPane(true);
+});
+$('newpill').addEventListener('click', () => { $('log').scrollTop = 0; logPane(true); });
+
+// Headlines: major events show over the ring for a few real seconds.
+const banners = [];
+let seenSeq = sim.eventSeq ?? 0, bannerUntil = 0, pauseMajor = false;
+try { pauseMajor = localStorage.getItem('bb-pause-major') === '1'; } catch { /* storage unavailable */ }
+function scanEvents() {
+  let major = false;
+  const ev = sim.events;
+  for (let i = ev.length - 1; i >= 0 && ev[i].seq > seenSeq; i--) {
+    if (tierOf(ev[i]) === 3) { banners.unshift(ev[i]); major = true; }
+  }
+  seenSeq = sim.eventSeq ?? 0;
+  if (banners.length > 4) banners.splice(0, banners.length - 4);
+  return major;
+}
+function banner(now) {
+  const b = $('banner');
+  if (now < bannerUntil) return;
+  const e = banners.shift();
+  if (!e) { b.classList.remove('on'); return; }
+  b.innerHTML = `<small>DAY ${Math.floor(e.t / DAY) + 1} · ${hhmm(e.t)}${banners.length ? ` · ${banners.length} more` : ''}</small>${esc(e.text)}`;
+  b.classList.add('on');
+  bannerUntil = now + (banners.length ? 2600 : 4200);
+}
+function setPauseMajor(on) {
+  pauseMajor = on; $('pausemajor').setAttribute('aria-pressed', String(on));
+  try { localStorage.setItem('bb-pause-major', on ? '1' : '0'); } catch { /* storage unavailable */ }
+}
+
 function crewPane() {
   const groups = {};
   for (const c of living()) (groups[c.job] ??= []).push(c);
@@ -327,7 +398,8 @@ function setTab(t) {
   tab = t;
   for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === t));
   for (const p of ['log', 'crew', 'books']) $(p).classList.toggle('hidden', p !== t);
-  if (t === 'log') { logSig = ''; logPane(); } else if (t === 'crew') crewPane(); else booksPane();
+  pill(0);
+  if (t === 'log') { logSig = ''; logPane(true); } else if (t === 'crew') crewPane(); else booksPane();
 }
 $('crew').addEventListener('pointerdown', (e) => {
   const b = e.target.closest('button[data-id]'); if (!b) return;
@@ -384,6 +456,7 @@ function setPaused(p) { paused = p; $('play').textContent = p ? 'Play' : 'Pause'
 $('time').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'play') setPaused(!paused);
+  else if (b.id === 'pausemajor') setPauseMajor(!pauseMajor);
   else if (b.id === 'newseed') newStation();
   else if (b.dataset.type) return;
   else if (b.dataset.speed) setSpeed(Number(b.dataset.speed));
@@ -395,6 +468,7 @@ $('types').addEventListener('click', (e) => {
 function newStation(keepSeed) {
   seed = keepSeed ?? 1 + Math.floor(Math.random() * 99999); sim = createSim(seed, { type });
   selected = null; selectedRoom = null; logSig = ''; trails.clear();
+  expanded.clear(); banners.length = 0; seenSeq = sim.eventSeq ?? 0; lastShownSeq = 0;
   try { history.replaceState(null, '', `?type=${type}&seed=${seed}`); } catch { /* sandboxed frame */ }
   legends(); paintLayer(); card(true);
 }
@@ -411,9 +485,13 @@ let lastUi = 0, lastFrame = 0, lastLayer = 0;
 function frame(now) {
   const dt = Math.min(100, now - (lastFrame || now)); lastFrame = now;
   if (!paused) {
-    for (let i = 0; i < SPEEDS[speed - 1]; i++) step(sim);
+    for (let i = 0; i < SPEEDS[speed - 1]; i++) {
+      step(sim);
+      if ((sim.eventSeq ?? 0) !== seenSeq && scanEvents() && pauseMajor) { setPaused(true); break; }
+    }
     if (!reduceMotion) rot += dt * 0.00005;
   }
+  banner(now);
   if (now - lastLayer > 1000 || layerStamp !== layerKey()) { lastLayer = now; paintLayer(); }
   draw(now);
   if (now - lastUi > 300) {
@@ -423,6 +501,6 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
-legends(); resize(); leftRail(); logPane();
+legends(); resize(); leftRail(); logPane(true); setPauseMajor(pauseMajor);
 requestAnimationFrame(frame);
 document.fonts?.ready.then(() => paintLayer());

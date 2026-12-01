@@ -74,6 +74,19 @@
   .day { position: sticky; top: 0; background: var(--rail); color: var(--dim); font: 500 12px var(--mono); padding: 10px 0 4px; }
   .ev { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; padding: 3px 0 3px 8px; border-left: 2px solid var(--line2); font-size: 13px; }
   .ev .t { font: 12px var(--mono); color: var(--dim); padding-top: 1px; }
+  .ev.major { background: rgba(239,111,95,.09); font-weight: 500; }
+  .more { display: block; width: 100%; text-align: left; border: 0; border-left: 2px dashed var(--line2); background: none; color: var(--dim);
+    font-size: 12px; padding: 4px 0 4px 10px; min-height: 28px; }
+  .more:hover { color: var(--ink); } .more span { color: var(--ice); margin-left: 6px; }
+  #right { position: relative; }
+  #newpill { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); z-index: 2; border: 0; border-radius: 16px; padding: 6px 14px; min-height: 32px;
+    background: var(--ice); color: #0a1014; font: 500 13px var(--sans); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+  #banner { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); max-width: min(560px, calc(100% - 32px)); padding: 10px 16px;
+    border-radius: 8px; background: rgba(42,16,14,.94); border: 1px solid var(--bad); color: #ffd9d2; font-size: 15px; line-height: 1.35;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; transition: opacity .35s; pointer-events: none; text-align: center; }
+  #banner.on { opacity: 1; }
+  #banner small { display: block; color: #f4a093; font: 500 11px var(--mono); letter-spacing: .04em; margin-bottom: 2px; }
+  @media (prefers-reduced-motion: reduce) { #banner { transition: none; } }
   .k-death { border-left-color: var(--bad); } .k-death span:last-child { color: #f4a093; }
   .k-friend { border-left-color: var(--gold); } .k-rival { border-left-color: var(--warn); }
   .k-ship { border-left-color: var(--ice); } .k-station { border-left-color: var(--good); } .k-warn { border-left-color: var(--warn); } .k-warn span:last-child { color: #f6c79c; }
@@ -109,6 +122,7 @@
       <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">4×</button>
       <button data-speed="3" aria-pressed="false">15×</button><button data-speed="4" aria-pressed="false">60×</button>
       <button data-speed="5" aria-pressed="false">240×</button>
+      <button class="wide" id="pausemajor" aria-pressed="false">Pause on major events</button>
       <button class="wide" id="newseed">New station</button>
     </div>
     <div><div class="sec">Life support</div><div id="gauges"></div></div>
@@ -123,6 +137,7 @@
     <canvas id="ring" aria-label="The station ring seen from above, with crew moving between modules"></canvas>
     <div id="tip"></div>
     <section id="card" class="hidden" aria-live="polite"></section>
+    <div id="banner" role="status" aria-live="assertive"></div>
   </main>
   <aside id="right" aria-label="Station log and crew">
     <div class="tabs" role="tablist">
@@ -130,6 +145,7 @@
       <button role="tab" aria-selected="false" data-tab="crew">Crew</button>
       <button role="tab" aria-selected="false" data-tab="books">Books</button>
     </div>
+    <button id="newpill" class="hidden"></button>
     <div class="pane" id="log"></div>
     <div class="pane crew hidden" id="crew"></div>
     <div class="pane hidden" id="books"></div>

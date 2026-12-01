@@ -59,8 +59,11 @@ node run.js --seed 3 --days 60 --check   # also checks determinism and save/rest
 | 1–5 | Speed (1, 4, 15, 60, 240 minutes per frame) |
 | B | Books tab |
 | "New station" button | New random seed |
+| Pause on major events | Stop the clock when someone dies, a module is holed or the station is evacuated |
 | Esc | Close the inspector |
 | Click | Inspect a colonist or a module |
+
+The log stays readable at speed: minor events (friendships, rivalries, arrivals) fold into a one-line summary per day as you speed up (click to expand), the log holds still while you hover or scroll it with a "new events" pill to jump back, and major events flash up over the ring for a few seconds.
 
 Add `?type=mine&seed=42` to the observer URL to pick a station type and world, or use the type buttons.
 

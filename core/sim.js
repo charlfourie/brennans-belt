@@ -93,7 +93,8 @@ function addColonist(sim, job, home, bunk, age) {
 // ---------- helpers ----------
 
 export function log(sim, text, kind = 'info') {
-  sim.events.push({ t: sim.tick, text, kind });
+  sim.eventSeq = (sim.eventSeq ?? 0) + 1;
+  sim.events.push({ t: sim.tick, text, kind, seq: sim.eventSeq });
   if (sim.events.length > 400) sim.events.splice(0, sim.events.length - 400);
 }
 
