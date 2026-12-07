@@ -1,5 +1,6 @@
 // Headless runner: node run.js [--seed N] [--days N] [--check]
 import { createSim, runDays, hash, snapshot, restore } from './core/sim.js';
+import { act } from './core/actions.js';
 
 const arg = (name, def) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? Number(process.argv[i + 1]) : def; };
 const seed = arg('seed', 1), days = arg('days', 60);
@@ -28,4 +29,10 @@ if (process.argv.includes('--check')) {
   const half = createSim(seed); runDays(half, Math.floor(days / 2));
   const resumed = restore(snapshot(half)); runDays(resumed, days - Math.floor(days / 2));
   console.log(`\nDeterminism: rerun ${a === b ? 'OK' : 'MISMATCH'} (${a}), save/restore mid-run ${hash(resumed) === a ? 'OK' : 'MISMATCH'}`);
+  // Player actions: the same visit replayed, and saved and restored after the visit, must match.
+  const visit = (s) => { act(s, 'listen'); act(s, 'deliver', { good: 'water', qty: 500 }); return s; };
+  const p1 = createSim(seed); runDays(p1, Math.floor(days / 2)); visit(p1); runDays(p1, days - Math.floor(days / 2));
+  const p2 = createSim(seed); runDays(p2, Math.floor(days / 2)); visit(p2);
+  const p3 = restore(snapshot(p2)); runDays(p3, days - Math.floor(days / 2));
+  console.log(`Player visit: replay ${hash(p1) === hash(p3) ? 'OK' : 'MISMATCH'}, changes the run ${hash(p1) !== a ? 'yes' : 'no'}`);
 }

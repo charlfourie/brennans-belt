@@ -1,0 +1,3559 @@
+{
+ "type": "farm",
+ "scenario": "baseline",
+ "when": "crisis",
+ "forkDay": 10,
+ "after": 40,
+ "used": [
+  {
+   "seed": 1,
+   "day": 7.46
+  },
+  {
+   "seed": 2,
+   "day": 8.42
+  },
+  {
+   "seed": 3,
+   "day": 5
+  },
+  {
+   "seed": 4,
+   "day": 20.13
+  },
+  {
+   "seed": 5,
+   "day": 3.04
+  },
+  {
+   "seed": 6,
+   "day": 7.33
+  },
+  {
+   "seed": 7,
+   "day": 7.92
+  },
+  {
+   "seed": 8,
+   "day": 7.13
+  },
+  {
+   "seed": 9,
+   "day": 5
+  },
+  {
+   "seed": 10,
+   "day": 7.42
+  },
+  {
+   "seed": 11,
+   "day": 7.46
+  },
+  {
+   "seed": 12,
+   "day": 7.46
+  }
+ ],
+ "rows": {
+  "placebo": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.3732142857142857,
+     "40": 0.3976190476190476
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.16153846153846152,
+    "pop": 3,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 3,
+    "shortHours": -1,
+    "morale": 0.6749999999999545,
+    "credits": -24634,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0,
+     "7": 0.3327380952380952,
+     "30": 0.37857142857142856,
+     "40": 0.3976190476190476
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.25287356321839083,
+    "pop": -6,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -6,
+    "shortHours": 0,
+    "morale": -2.0499999999999545,
+    "credits": -43150,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0,
+     "7": 0.08680555555555555,
+     "30": 0.36574074074074076,
+     "40": 0.3663194444444444
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.2650602409638554,
+    "pop": -5,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -5,
+    "shortHours": -11,
+    "morale": 16.25,
+    "credits": -81132,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0,
+     "7": 0.3559027777777778,
+     "30": 0.3587962962962963,
+     "40": 0.3819444444444444
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.19786096256684493,
+    "pop": 1,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 1,
+    "shortHours": 2,
+    "morale": -17.425000000000068,
+    "credits": 33097,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.33630952380952384,
+     "40": 0.3529761904761905
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.27419354838709675,
+    "pop": 1,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 1,
+    "shortHours": 10,
+    "morale": -8.024999999999977,
+    "credits": -12187,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.35300925925925924,
+     "40": 0.3761574074074074
+    },
+    "fateChanged": 1,
+    "netHere": 1,
+    "friendsChanged": 0.21232876712328763,
+    "pop": -1,
+    "deaths": -1,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": 0,
+    "morale": 8.574999999999932,
+    "credits": 53847,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0,
+     "7": 0.35093896713615025,
+     "30": 0.37734741784037557,
+     "40": 0.38438967136150237
+    },
+    "fateChanged": 2,
+    "netHere": 2,
+    "friendsChanged": 0.2806122448979592,
+    "pop": 4,
+    "deaths": -2,
+    "left": 0,
+    "arrived": 2,
+    "shortHours": 5,
+    "morale": 7,
+    "credits": 43034,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0,
+     "7": 0.3503521126760563,
+     "30": 0.3873239436619718,
+     "40": 0.3685446009389671
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.30597014925373134,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 11,
+    "morale": -23.149999999999977,
+    "credits": -114617,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0.14702380952380953,
+     "7": 0.34404761904761905,
+     "30": 0.3672619047619048,
+     "40": 0.35714285714285715
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.27722772277227725,
+    "pop": 1,
+    "deaths": 1,
+    "left": 0,
+    "arrived": 2,
+    "shortHours": 0,
+    "morale": -7.524999999999977,
+    "credits": 86990,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0,
+     "7": 0.3398809523809524,
+     "30": 0.3767857142857143,
+     "40": 0.3726190476190476
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.2360248447204969,
+    "pop": -2,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": -3,
+    "morale": -4.5,
+    "credits": 42753,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0,
+     "7": 0.3380952380952381,
+     "30": 0.41369047619047616,
+     "40": 0.4125
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.23809523809523814,
+    "pop": -3,
+    "deaths": 1,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": -6,
+    "morale": -5.024999999999977,
+    "credits": -89141,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "one point of hunger"
+   }
+  ],
+  "deliver": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 1125,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 1407,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0.31828703703703703
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.04109589041095896,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": -0.125,
+    "credits": 3966,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 4031,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 72,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 69,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 1
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 69,
+     "gone": 0,
+     "dead": 2
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 317,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 6203,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.3535714285714286,
+     "40": 0.3726190476190476
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.16560509554140124,
+    "pop": 6,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 6,
+    "shortHours": -1,
+    "morale": 6.9249999999999545,
+    "credits": 137123,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 118,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 72,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+40 medicine"
+   }
+  ],
+  "deliver:good=water:qty=1500": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.3607142857142857,
+     "40": 0.36964285714285716
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.27338129496402874,
+    "pop": 1,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 1,
+    "shortHours": 12,
+    "morale": -1.4250000000000682,
+    "credits": -10164,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0.7999999999999545,
+    "credits": 10353,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 6408,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 3.824999999999932,
+    "credits": 13648,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 72,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 6407,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 69,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0.7749999999999773,
+    "credits": 8543,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 1
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.3873239436619718,
+     "40": 0.3744131455399061
+    },
+    "fateChanged": 1,
+    "netHere": 1,
+    "friendsChanged": 0.17486338797814205,
+    "pop": 5,
+    "deaths": -1,
+    "left": 0,
+    "arrived": 4,
+    "shortHours": 0,
+    "morale": 2.699999999999932,
+    "credits": 85886,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 1
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0,
+     "7": 0.3615023474178404,
+     "30": 0.3855633802816901,
+     "40": 0.38204225352112675
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.29007633587786263,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": -19.524999999999977,
+    "credits": -69789,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0.2999999999999545,
+    "credits": 6407,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 1.0249999999999773,
+    "credits": 8542,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0.5499999999999545,
+    "credits": 8543,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 72,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.36428571428571427,
+     "40": 0.37916666666666665
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.1724137931034483,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": -6,
+    "morale": 13.450000000000045,
+    "credits": 18117,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+1500 water"
+   }
+  ],
+  "deliver:good=o2:qty=300": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0.41369047619047616
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.10559006211180122,
+    "pop": -2,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": 0,
+    "morale": 2.0249999999999773,
+    "credits": -589,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.36921296296296297,
+     "40": 0.36400462962962965
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.1708860759493671,
+    "pop": 1,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 1,
+    "shortHours": -9,
+    "morale": 5.699999999999932,
+    "credits": 30199,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 72,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 69,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 1
+    },
+    "result": "+286 oxygen"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 69,
+     "gone": 0,
+     "dead": 2
+    },
+    "result": "+298 oxygen"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 71,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.37094907407407407,
+     "40": 0.38483796296296297
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.1719745222929936,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": -1.75,
+    "credits": 6652,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 72,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 70,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+300 oxygen"
+   }
+  ],
+  "repair": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.41369047619047616,
+     "40": 0.3761904761904762
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.16666666666666663,
+    "pop": -4,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -4,
+    "shortHours": 0,
+    "morale": -0.35000000000002274,
+    "credits": -59558,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 49,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "3 modules to 900"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 modules to 900"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0.36428571428571427,
+     "40": 0.37916666666666665
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.1724137931034483,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": -6,
+    "morale": 9.524999999999977,
+    "credits": 4940,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 15,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "1 modules to 900"
+   }
+  ],
+  "treat": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 0,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "0 treated"
+   }
+  ],
+  "fund": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 3559,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 4746,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 2671,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 2670,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 3,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 2669,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 3560,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 3560,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 3561,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 2670,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 3559,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 3560,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0,
+     "7": 0,
+     "30": 0,
+     "40": 0
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 0,
+    "credits": 3560,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "+15000 cr"
+   }
+  ],
+  "listen": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0.2761904761904762,
+     "7": 0.36904761904761907,
+     "30": 0.39166666666666666,
+     "40": 0.3761904761904762
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.2592592592592593,
+    "pop": 2,
+    "deaths": 1,
+    "left": 0,
+    "arrived": 3,
+    "shortHours": 5,
+    "morale": -4.725000000000023,
+    "credits": -43551,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0.2619047619047619,
+     "7": 0.37857142857142856,
+     "30": 0.3982142857142857,
+     "40": 0.3964285714285714
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.33519553072625696,
+    "pop": -3,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -3,
+    "shortHours": 1,
+    "morale": -6.8250000000000455,
+    "credits": -44665,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0.2309027777777778,
+     "7": 0.36342592592592593,
+     "30": 0.3917824074074074,
+     "40": 0.3894675925925926
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.2650602409638554,
+    "pop": -3,
+    "deaths": 1,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": -9,
+    "morale": 4.1749999999999545,
+    "credits": 55387,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0.25289351851851855,
+     "7": 0.3628472222222222,
+     "30": 0.3576388888888889,
+     "40": 0.39699074074074076
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.23834196891191706,
+    "pop": -4,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -4,
+    "shortHours": 6,
+    "morale": -19.625,
+    "credits": -37147,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0.24047619047619048,
+     "7": 0.3523809523809524,
+     "30": 0.3517857142857143,
+     "40": 0.3630952380952381
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.33587786259541985,
+    "pop": 1,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 1,
+    "shortHours": 3,
+    "morale": 5.225000000000023,
+    "credits": 73928,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0.23148148148148148,
+     "7": 0.3414351851851852,
+     "30": 0.3726851851851852,
+     "40": 0.37210648148148145
+    },
+    "fateChanged": 1,
+    "netHere": 1,
+    "friendsChanged": 0.29447852760736193,
+    "pop": -1,
+    "deaths": -1,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": 0,
+    "morale": 6.6749999999999545,
+    "credits": -44522,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0.23826291079812206,
+     "7": 0.36384976525821594,
+     "30": 0.36326291079812206,
+     "40": 0.38615023474178406
+    },
+    "fateChanged": 3,
+    "netHere": 1,
+    "friendsChanged": 0.31999999999999995,
+    "pop": 1,
+    "deaths": -1,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 9.549999999999955,
+    "credits": 133219,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0.2605633802816901,
+     "7": 0.3761737089201878,
+     "30": 0.39906103286384975,
+     "40": 0.397887323943662
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.32330827067669177,
+    "pop": 0,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": -5.800000000000068,
+    "credits": -49775,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0.25297619047619047,
+     "7": 0.3613095238095238,
+     "30": 0.3333333333333333,
+     "40": 0.34404761904761905
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.2864321608040201,
+    "pop": -1,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -1,
+    "shortHours": 3,
+    "morale": 1.9500000000000455,
+    "credits": 10871,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0.26011904761904764,
+     "7": 0.3458333333333333,
+     "30": 0.3827380952380952,
+     "40": 0.36547619047619045
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.2965116279069767,
+    "pop": -2,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": 0,
+    "morale": -3.375,
+    "credits": 2090,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0.2569444444444444,
+     "7": 0.36921296296296297,
+     "30": 0.40219907407407407,
+     "40": 0.36689814814814814
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.24242424242424243,
+    "pop": 1,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 1,
+    "shortHours": 4,
+    "morale": -9.225000000000023,
+    "credits": 4116,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0.25595238095238093,
+     "7": 0.37142857142857144,
+     "30": 0.3982142857142857,
+     "40": 0.4255952380952381
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.23809523809523814,
+    "pop": 1,
+    "deaths": 1,
+    "left": 0,
+    "arrived": 2,
+    "shortHours": -4,
+    "morale": -11.674999999999955,
+    "credits": -105175,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 8,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "8 people"
+   }
+  ],
+  "recruit": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0.305952380952381,
+     "7": 0.42083333333333334,
+     "30": 0.41309523809523807,
+     "40": 0.4363095238095238
+    },
+    "fateChanged": 5,
+    "netHere": -5,
+    "friendsChanged": 0.3680555555555556,
+    "pop": -4,
+    "deaths": 1,
+    "left": 4,
+    "arrived": 1,
+    "shortHours": -4,
+    "morale": 11,
+    "credits": -154826,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0.3113095238095238,
+     "7": 0.3904761904761905,
+     "30": 0.44166666666666665,
+     "40": 0.4041666666666667
+    },
+    "fateChanged": 4,
+    "netHere": -4,
+    "friendsChanged": 0.38150289017341044,
+    "pop": -4,
+    "deaths": 0,
+    "left": 4,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": 3.9750000000000227,
+    "credits": -44604,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0.2934027777777778,
+     "7": 0.4050925925925926,
+     "30": 0.41261574074074076,
+     "40": 0.4375
+    },
+    "fateChanged": 4,
+    "netHere": -4,
+    "friendsChanged": 0.34337349397590367,
+    "pop": -3,
+    "deaths": 0,
+    "left": 4,
+    "arrived": 1,
+    "shortHours": -5,
+    "morale": -7.675000000000068,
+    "credits": -15564,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0.2974537037037037,
+     "7": 0.4027777777777778,
+     "30": 0.44560185185185186,
+     "40": 0.40335648148148145
+    },
+    "fateChanged": 4,
+    "netHere": -4,
+    "friendsChanged": 0.2789473684210526,
+    "pop": -4,
+    "deaths": 0,
+    "left": 4,
+    "arrived": 0,
+    "shortHours": 0,
+    "morale": -16.375,
+    "credits": -52164,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 5,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0.2875,
+     "7": 0.39107142857142857,
+     "30": 0.4017857142857143,
+     "40": 0.42142857142857143
+    },
+    "fateChanged": 4,
+    "netHere": -4,
+    "friendsChanged": 0.41538461538461535,
+    "pop": 1,
+    "deaths": 0,
+    "left": 4,
+    "arrived": 5,
+    "shortHours": 2,
+    "morale": 7.2000000000000455,
+    "credits": -70212,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0.3055555555555556,
+     "7": 0.4097222222222222,
+     "30": 0.41087962962962965,
+     "40": 0.4074074074074074
+    },
+    "fateChanged": 5,
+    "netHere": -3,
+    "friendsChanged": 0.39610389610389607,
+    "pop": 0,
+    "deaths": -1,
+    "left": 4,
+    "arrived": 3,
+    "shortHours": 5,
+    "morale": 12.975000000000023,
+    "credits": 28244,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0.2916666666666667,
+     "7": 0.3855633802816901,
+     "30": 0.460093896713615,
+     "40": 0.4495305164319249
+    },
+    "fateChanged": 6,
+    "netHere": -2,
+    "friendsChanged": 0.36979166666666663,
+    "pop": 5,
+    "deaths": -2,
+    "left": 4,
+    "arrived": 7,
+    "shortHours": 0,
+    "morale": 23.149999999999977,
+    "credits": 117289,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 2,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0.2992957746478873,
+     "7": 0.43720657276995306,
+     "30": 0.4642018779342723,
+     "40": 0.4630281690140845
+    },
+    "fateChanged": 4,
+    "netHere": -4,
+    "friendsChanged": 0.37037037037037035,
+    "pop": 0,
+    "deaths": 0,
+    "left": 4,
+    "arrived": 4,
+    "shortHours": 1,
+    "morale": -8.649999999999977,
+    "credits": -101998,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0.2916666666666667,
+     "7": 0.3678571428571429,
+     "30": 0.4017857142857143,
+     "40": 0.39404761904761904
+    },
+    "fateChanged": 4,
+    "netHere": -4,
+    "friendsChanged": 0.3921568627450981,
+    "pop": 2,
+    "deaths": 0,
+    "left": 4,
+    "arrived": 6,
+    "shortHours": -1,
+    "morale": 4.125,
+    "credits": 103243,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 1,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0.30297619047619045,
+     "7": 0.37916666666666665,
+     "30": 0.4255952380952381,
+     "40": 0.41369047619047616
+    },
+    "fateChanged": 4,
+    "netHere": -4,
+    "friendsChanged": 0.3854748603351955,
+    "pop": 1,
+    "deaths": 0,
+    "left": 4,
+    "arrived": 5,
+    "shortHours": -3,
+    "morale": 0.2999999999999545,
+    "credits": 13359,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0.30150462962962965,
+     "7": 0.40219907407407407,
+     "30": 0.4288194444444444,
+     "40": 0.4322916666666667
+    },
+    "fateChanged": 4,
+    "netHere": -4,
+    "friendsChanged": 0.29268292682926833,
+    "pop": 0,
+    "deaths": 0,
+    "left": 4,
+    "arrived": 4,
+    "shortHours": 14,
+    "morale": -4.8250000000000455,
+    "credits": -146491,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 1,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0.29642857142857143,
+     "7": 0.4505952380952381,
+     "30": 0.44761904761904764,
+     "40": 0.4446428571428571
+    },
+    "fateChanged": 5,
+    "netHere": -5,
+    "friendsChanged": 0.3605442176870748,
+    "pop": 3,
+    "deaths": 1,
+    "left": 4,
+    "arrived": 8,
+    "shortHours": -6,
+    "morale": -8.625,
+    "credits": 74468,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 4,
+     "dead": 0
+    },
+    "result": "4 hired away"
+   }
+  ],
+  "divert": [
+   {
+    "seed": 1,
+    "routine": {
+     "1": 0,
+     "7": 0.39285714285714285,
+     "30": 0.38452380952380955,
+     "40": 0.3601190476190476
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.26618705035971224,
+    "pop": 1,
+    "deaths": 1,
+    "left": 0,
+    "arrived": 2,
+    "shortHours": -4,
+    "morale": 2.1499999999999773,
+    "credits": -15346,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 2,
+    "routine": {
+     "1": 0.1869047619047619,
+     "7": 0.35595238095238096,
+     "30": 0.39880952380952384,
+     "40": 0.3982142857142857
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.29378531073446323,
+    "pop": -3,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -3,
+    "shortHours": 2,
+    "morale": -7.375,
+    "credits": 46944,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 3,
+    "routine": {
+     "1": 0,
+     "7": 0.34375,
+     "30": 0.41724537037037035,
+     "40": 0.3917824074074074
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.3132530120481928,
+    "pop": -4,
+    "deaths": 1,
+    "left": 0,
+    "arrived": -3,
+    "shortHours": -11,
+    "morale": -7.900000000000091,
+    "credits": -80470,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 4,
+    "routine": {
+     "1": 0,
+     "7": 0.35532407407407407,
+     "30": 0.34953703703703703,
+     "40": 0.3645833333333333
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.2210526315789474,
+    "pop": -3,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -3,
+    "shortHours": 1,
+    "morale": 1.2999999999999545,
+    "credits": -14637,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 5,
+    "routine": {
+     "1": 0,
+     "7": 0.3458333333333333,
+     "30": 0.3482142857142857,
+     "40": 0.35773809523809524
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.24603174603174605,
+    "pop": 1,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 1,
+    "shortHours": 0,
+    "morale": 17.300000000000068,
+    "credits": -39864,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 6,
+    "routine": {
+     "1": 0.15914351851851852,
+     "7": 0.3611111111111111,
+     "30": 0.36516203703703703,
+     "40": 0.3871527777777778
+    },
+    "fateChanged": 1,
+    "netHere": 1,
+    "friendsChanged": 0.2709677419354839,
+    "pop": -1,
+    "deaths": -1,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": 0,
+    "morale": 16.350000000000023,
+    "credits": -166814,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 7,
+    "routine": {
+     "1": 0.031103286384976527,
+     "7": 0.36208920187793425,
+     "30": 0.3573943661971831,
+     "40": 0.36913145539906106
+    },
+    "fateChanged": 2,
+    "netHere": 2,
+    "friendsChanged": 0.2791878172588832,
+    "pop": 0,
+    "deaths": -2,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": 5,
+    "morale": 7.599999999999909,
+    "credits": -3306,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 8,
+    "routine": {
+     "1": 0,
+     "7": 0.3703051643192488,
+     "30": 0.42194835680751175,
+     "40": 0.4043427230046948
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.303030303030303,
+    "pop": 2,
+    "deaths": 1,
+    "left": 0,
+    "arrived": 3,
+    "shortHours": 16,
+    "morale": -44.125,
+    "credits": -91234,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 9,
+    "routine": {
+     "1": 0.11428571428571428,
+     "7": 0.35714285714285715,
+     "30": 0.3625,
+     "40": 0.3535714285714286
+    },
+    "fateChanged": 1,
+    "netHere": -1,
+    "friendsChanged": 0.29556650246305416,
+    "pop": -1,
+    "deaths": 1,
+    "left": 0,
+    "arrived": 0,
+    "shortHours": -2,
+    "morale": -14.899999999999977,
+    "credits": -44819,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 10,
+    "routine": {
+     "1": 0.1636904761904762,
+     "7": 0.36488095238095236,
+     "30": 0.3821428571428571,
+     "40": 0.3886904761904762
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.3121387283236994,
+    "pop": -2,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": -6,
+    "morale": -5.024999999999977,
+    "credits": -66850,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 11,
+    "routine": {
+     "1": 0.18171296296296297,
+     "7": 0.37905092592592593,
+     "30": 0.36921296296296297,
+     "40": 0.3587962962962963
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.2529411764705882,
+    "pop": 3,
+    "deaths": 0,
+    "left": 0,
+    "arrived": 3,
+    "shortHours": -1,
+    "morale": -20.050000000000068,
+    "credits": -62680,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   },
+   {
+    "seed": 12,
+    "routine": {
+     "1": 0,
+     "7": 0.37857142857142856,
+     "30": 0.3827380952380952,
+     "40": 0.4160714285714286
+    },
+    "fateChanged": 0,
+    "netHere": 0,
+    "friendsChanged": 0.2533333333333333,
+    "pop": -2,
+    "deaths": 0,
+    "left": 0,
+    "arrived": -2,
+    "shortHours": -6,
+    "morale": 8.950000000000045,
+    "credits": -96329,
+    "dark": [
+     null,
+     null
+    ],
+    "memory": {
+     "here": 0,
+     "gone": 0,
+     "dead": 0
+    },
+    "result": "next tender +3 days"
+   }
+  ]
+ }
+}
