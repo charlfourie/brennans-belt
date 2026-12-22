@@ -6,6 +6,7 @@ import { FIRST, LAST, SHIPS } from './names.js';
 import { generateStation } from './station.js';
 import { scoreActions, hourOf, onShift } from './ai.js';
 import * as R from './rules.js';
+import { talk, mood, daily as echoDaily } from './echo.js';
 import { flow, trade, worry, rosterMoves, inCrisis, evacuating, admitting } from './policy.js';
 
 export const DAY = R.DAY;
@@ -286,7 +287,7 @@ function socialise(sim, present) {
       if (!r) { r = { fam: 0, aff: 0, state: '' }; sim.relations.set(key, r); }
       r.fam++;
       const compat = 1.55 - Math.abs(c.p.e - o.p.e) / 50 - Math.abs(c.p.o - o.p.o) / 80 + ((c.p.a + o.p.a) / 100 - 1) * 1.6 - (c.p.n + o.p.n) / 400;
-      r.aff += compat + (rng.float() - 0.5) * 3;
+      r.aff += compat + (rng.float() - 0.5) * 3 + talk(sim, c, o, r.state);
       c.needs.social = clamp(c.needs.social + (r.state === 'friends' ? 25 : r.state === 'rivals' ? -30 : 8));
 
       if (!r.state && r.fam >= 20 && r.aff >= 26) {
@@ -531,6 +532,7 @@ function hourly(sim) {
     let m = (n.full + n.hyd + n.energy + n.social + n.health) / 5 * 0.75 + 150;
     m += Math.min(c.friends.length, 4) * 35 - Math.min(c.rivals.length, 3) * 40;
     m -= fear * (0.6 + c.p.n / 100 * 0.8);
+    m += mood(sim, c);
     c.morale = clamp(c.morale * 0.85 + clamp(m) * 0.15);
   }
   const short = (stocks.food < 50) + (stocks.water < 80) + (stocks.o2 < 60);
@@ -554,6 +556,7 @@ function daily(sim) {
   const { rng } = sim;
   const day = sim.tick / DAY;
   roster(sim);
+  echoDaily(sim, log);
   if (sim.T.feesPerDay) { sim.credits += sim.T.feesPerDay; flow(sim, 'in', 'trade fees', sim.T.feesPerDay); }
   // Wages, if the books can cover them.
   const payroll = sim.colonists.filter((c) => c.alive && !c.gone && c.job !== 'none');

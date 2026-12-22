@@ -91,7 +91,7 @@ Every action records who it touched in `sim.player.ties`. That record survives t
 ## Limits
 
 - 5–12 seeds per experiment, and every comparison is over 40 days. That's enough to see directions and sizes, not to pin down rates.
-- Ties are recorded but don't yet change behaviour: gratitude or grudges don't affect morale, leaving or friendships.
+- Ties are only recorded here. What happens when they change behaviour is in [echoes.md](echoes.md).
 - `recruit` and `divert` change the station, but the player doesn't gain or lose anything; there is no player economy here.
 - Stations dark at the end of the window may only be later to fall; stations that hold may still fall after it.
 

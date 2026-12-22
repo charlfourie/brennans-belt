@@ -12,6 +12,7 @@
 
 import { log, JOB_LABEL } from './sim.js';
 import { flow } from './policy.js';
+import { witness } from './echo.js';
 import * as R from './rules.js';
 
 const clamp = (v, lo = 0, hi = 1000) => (v < lo ? lo : v > hi ? hi : v);
@@ -36,6 +37,7 @@ function tie(sim, c, what, weight) {
   t.notes.push({ day: day(sim), what });
   if (t.notes.length > 6) t.notes.shift();
   remember(sim, c, what);
+  witness(sim, c, weight, p.visits.length);
 }
 
 // ---------- the actions ----------
@@ -109,9 +111,16 @@ const ACTIONS = {
   },
 
   // Outbid the next tender for its cargo: it arrives days late.
-  divert(sim, { days = 3 } = {}) {
+  // With echoes on, the people who handle orders and cargo know who did it (`seen` caps how many).
+  divert(sim, { days = 3, seen = Infinity } = {}) {
     if (sim.ship) return 'no effect (a tender is already docked)';
     sim.nextShip += days * R.DAY;
+    if (sim.opts.echo) {
+      const first = ['admin', 'store', 'dock'];
+      const who = living(sim).sort((a, b) => (first.includes(b.job) - first.includes(a.job)) || a.id - b.id);
+      const n = seen === Infinity ? who.filter((c) => first.includes(c.job)).length : seen;
+      for (const c of who.slice(0, n)) tie(sim, c, `saw the ${playerOf(sim).name} buy up the station's cargo`, -2);
+    }
     log(sim, `Word on the comms: the ${playerOf(sim).name} bought up the next tender's cargo. It will be ${days} days late.`, 'warn');
     return `next tender +${days} days`;
   },
