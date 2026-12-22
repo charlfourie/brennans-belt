@@ -1,6 +1,8 @@
 // Utility AI: every option gets a score and a plain-language reason.
 // The highest score wins, and the reason is what the inspector shows.
 
+import { onWalkout } from './echo.js';
+
 export const SHIFT_LEN = 8;
 
 export function hourOf(tick) { return Math.floor(tick / 60) % 24; }
@@ -44,7 +46,7 @@ export function scoreActions(c, sim) {
     out.push({ type: 'sleep', score, reason });
   }
   // Work
-  if (onShift(c, hour)) {
+  if (onShift(c, hour) && !onWalkout(sim, c)) {
     const room = sim.station.rooms[c.jobRoom];
     let score = 0.9 + (p.c / 100) * 0.8;
     let reason = `on shift at ${room.name}`;
